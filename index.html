@@ -1,71 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aaditya Kumar Mandal | Portfolio</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #0f172a; color: #f8fafc; line-height: 1.6; }
-    header { text-align: center; padding: 80px 20px; background: linear-gradient(135deg, #1e293b, #0f172a); border-bottom: 1px solid #334155; }
-    header h1 { font-size: 2.5rem; color: #38bdf8; margin-bottom: 10px; }
-    header p { font-size: 1.1rem; color: #94a3b8; max-width: 600px; margin: 0 auto 25px; }
-    .btn { display: inline-block; padding: 12px 28px; background: #38bdf8; color: #0f172a; font-weight: bold; text-decoration: none; border-radius: 6px; transition: 0.3s; }
-    .btn:hover { background: #0284c7; color: #fff; }
-    section { max-width: 900px; margin: 50px auto; padding: 0 20px; }
-    h2 { font-size: 1.8rem; color: #38bdf8; margin-bottom: 20px; border-bottom: 2px solid #1e293b; padding-bottom: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .card { background: #1e293b; padding: 20px; border-radius: 8px; border: 1px solid #334155; }
-    .card h3 { color: #f8fafc; margin-bottom: 8px; }
-    .card p { color: #94a3b8; font-size: 0.95rem; }
-    footer { text-align: center; padding: 30px 20px; color: #64748b; border-top: 1px solid #1e293b; margin-top: 60px; font-size: 0.9rem; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaditya K. Mandal | Portfolio</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 8%;
+            background: rgba(15, 23, 42, 0.9);
+            position: sticky;
+            top: 0;
+            border-bottom: 1px solid #334155;
+        }
+        header a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+        }
+        header a:hover {
+            color: var(--accent);
+        }
+        section {
+            padding: 4.5rem 8%;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .split img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 2px solid #334155;
+            justify-self: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--accent);
+            color: #0f172a;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 0.5rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #334155;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .split {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <h1>Hi, I'm Aaditya Kumar Mandal</h1>
-    <p>Welcome to my personal portfolio website. I am passionate about technology, web development, and building creative digital solutions.</p>
-    <a href="#contact" class="btn">Get In Touch</a>
-  </header>
+    <header>
+        <strong>Aaditya K. Mandal</strong>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p style="color: #cbd5e1;">
-      Hello! I am Aaditya Kumar Mandal from Nepal. I love exploring new technologies, learning software development, and creating projects on the web. This site is hosted on GitHub Pages and connected to my custom domain.
-    </p>
-  </section>
+    <section class="split" id="home">
+        <div>
+            <h1>Hi, I'm Aaditya K. Mandal</h1>
+            <p>Welcome to my personal website. Explore my background, field work, and ways to get in touch.</p>
+            <a href="#contact" class="btn">Get in Touch</a>
+        </div>
+        <img src="images/hero-portrait.png" alt="Aaditya K. Mandal Hero Portrait">
+    </section>
 
-  <section id="skills">
-    <h2>Skills & Interests</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Web Development</h3>
-        <p>Building responsive and clean websites using HTML, CSS, and modern web tools.</p>
-      </div>
-      <div class="card">
-        <h3>Computer & IT</h3>
-        <p>Strong foundation in computer systems, networking, and domain management.</p>
-      </div>
-      <div class="card">
-        <h3>Continuous Learning</h3>
-        <p>Always eager to learn new programming languages and problem-solving skills.</p>
-      </div>
-    </div>
-  </section>
+    <section class="split" id="about">
+        <img src="images/about-portrait.png" alt="About Aaditya K. Mandal">
+        <div>
+            <h2>About Me</h2>
+            <p>Add a short introduction about your education, skills, and personal journey here.</p>
+        </div>
+    </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <div class="card">
-      <p><strong>Website:</strong> aadityakmandal.com.np</p>
-      <p><strong>GitHub:</strong> github.com/aadityamandal182-hash</p>
-      <p><strong>Email:</strong> aadityamandal182@gmail.com</p>
-    </div>
-  </section>
+    <section class="split" id="work">
+        <div>
+            <h2>Field &amp; Projects</h2>
+            <p>Highlight your hands-on experience, projects, or achievements here.</p>
+        </div>
+        <img src="images/field-portrait.png" alt="Field Work Portrait">
+    </section>
 
-  <footer>
-    &copy; 2026 Aaditya Kumar Mandal. All rights reserved.
-  </footer>
+    <section class="split" id="contact">
+        <img src="images/contact-portrait.png" alt="Contact Portrait">
+        <div>
+            <h2>Contact</h2>
+            <p>Reach out for collaborations, inquiries, or opportunities.</p>
+            <p><strong>Website:</strong> aadityakmandal.com.np</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Aaditya K. Mandal. All rights reserved.
+    </footer>
 
 </body>
 </html>
