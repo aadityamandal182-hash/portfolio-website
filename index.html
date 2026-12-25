@@ -3,150 +3,671 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aaditya K. Mandal | Portfolio</title>
+    <title>Aaditya Kumar Mandal — Founder, Educator, Builder</title>
     <style>
         :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --accent: #38bdf8;
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0f172a;
+            --border: #e2e8f0;
         }
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
+        html { scroll-behavior: smooth; }
         body {
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.6;
         }
+        a { color: inherit; text-decoration: none; }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
         header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+        .nav-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.25rem 8%;
-            background: rgba(15, 23, 42, 0.9);
-            position: sticky;
-            top: 0;
-            border-bottom: 1px solid #334155;
+            height: 72px;
         }
-        header a {
-            color: var(--text);
-            text-decoration: none;
-            margin-left: 1.5rem;
-            font-weight: 500;
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
         }
-        header a:hover {
-            color: var(--accent);
-        }
-        section {
-            padding: 4.5rem 8%;
-            max-width: 1100px;
-            margin: auto;
-        }
-        .split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
+        nav {
+            display: flex;
+            gap: 2rem;
             align-items: center;
+            font-size: 0.95rem;
+            color: var(--muted);
         }
-        .split img {
-            width: 100%;
-            max-width: 400px;
-            border-radius: 16px;
-            object-fit: cover;
-            border: 2px solid #334155;
-            justify-self: center;
+        nav a:hover { color: var(--text); }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn:hover { opacity: 0.85; }
+        section {
+            padding: 5.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .eyebrow {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: block;
         }
         h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+            font-size: clamp(2.4rem, 5vw, 3.75rem);
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
         }
         h2 {
-            font-size: 1.8rem;
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
             margin-bottom: 1rem;
-            color: var(--accent);
+        }
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
         }
         p {
             color: var(--muted);
             margin-bottom: 1rem;
         }
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            background: var(--accent);
-            color: #0f172a;
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+        .portrait {
+            width: 100%;
+            max-width: 440px;
+            border-radius: 20px;
+            object-fit: cover;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            justify-self: center;
+        }
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.75rem;
+        }
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .grid-2-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            margin: 1.25rem 0 1.75rem;
+        }
+        .pill-list li {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        blockquote {
+            font-size: 1.35rem;
             font-weight: 600;
-            border-radius: 8px;
-            text-decoration: none;
-            margin-top: 0.5rem;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding-left: 1.25rem;
+            margin: 1.5rem 0;
         }
         footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid #334155;
+            padding: 3.5rem 0;
             color: var(--muted);
             font-size: 0.9rem;
         }
-        @media (max-width: 768px) {
-            .split {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        @media (max-width: 820px) {
+            .grid-2, .grid-3, .grid-2-cards { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            nav a:not(.btn) { display: none; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <strong>Aaditya K. Mandal</strong>
-        <nav>
-            <a href="#about">About</a>
-            <a href="#work">Work</a>
-            <a href="#contact">Contact</a>
-        </nav>
+        <div class="container nav-inner">
+            <a href="#" class="logo">AM.</a>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#work">What I do</a>
+                <a href="#ventures">Ventures</a>
+                <a href="#writing">Writing</a>
+                <a href="#contact" class="btn btn-primary">Let's talk</a>
+            </nav>
+        </div>
     </header>
 
-    <section class="split" id="home">
-        <div>
-            <h1>Hi, I'm Aaditya K. Mandal</h1>
-            <p>Welcome to my personal website. Explore my background, field work, and ways to get in touch.</p>
-            <a href="#contact" class="btn">Get in Touch</a>
-        </div>
-        <img src="images/hero-portrait.png" alt="Aaditya K. Mandal Hero Portrait">
-    </section>
-
-    <section class="split" id="about">
-        <img src="images/about-portrait.png" alt="About Aaditya K. Mandal">
-        <div>
-            <h2>About Me</h2>
-            <p>Add a short introduction about your education, skills, and personal journey here.</p>
-        </div>
-    </section>
-
-    <section class="split" id="work">
-        <div>
-            <h2>Field &amp; Projects</h2>
-            <p>Highlight your hands-on experience, projects, or achievements here.</p>
-        </div>
-        <img src="images/field-portrait.png" alt="Field Work Portrait">
-    </section>
-
-    <section class="split" id="contact">
-        <img src="images/contact-portrait.png" alt="Contact Portrait">
-        <div>
-            <h2>Contact</h2>
-            <p>Reach out for collaborations, inquiries, or opportunities.</p>
-            <p><strong>Website:</strong> aadityakmandal.com.np</p>
+    <!-- Hero -->
+    <section>
+        <div class="container grid-2">
+            <div>
+                <span class="eyebrow">Founder · Educator · Builder — Based in Kalaiya, Nepal</span>
+                <h1>Making AI practical for Nepal.</h1>
+                <p>I build businesses, share ideas, and help people turn technology into an advantage.</p>
+                <p><strong>नेपालका लागि AI लाई व्यवहारिक बनाउँदै।</strong></p>
+                <div class="cta-group">
+                    <a href="#ventures" class="btn btn-primary">Explore my work</a>
+                    <a href="#contact" class="btn btn-outline">Start a conversation</a>
+                </div>
+            </div>
+            <img src="images/hero-portrait.png" alt="Aaditya Kumar Mandal in a navy suit and tie" class="portrait">
         </div>
     </section>
 
-    <footer>
-        &copy; 2026 Aaditya K. Mandal. All rights reserved.
-    </footer>
+    <!-- Stats -->
+    <div class="container stats-bar">
+        <div>
+            <div class="stat-num">30M+</div>
+            <div class="stat-label">people reached</div>
+        </div>
+        <div>
+            <div class="stat-num">500K+</div>
+            <div class="stat-label">learners engaged</div>
+        </div>
+        <div>
+            <div class="stat-num">10,000+</div>
+            <div class="stat-label">people trained</div>
+        </div>
+        <div>
+            <div class="stat-num">50+</div>
+            <div class="stat-label">businesses helped</div>
+        </div>
+    </div>
 
-</body>
-</html>
+    <!-- 01 / About -->
+    <section id="about">
+        <div class="container grid-2">
+            <img src="images/about-portrait.png" alt="Aaditya Kumar Mandal studio portrait" class="portrait">
+            <div>
+                <span class="eyebrow">01 / A little context · People · Technology · Possibility</span>
+                <h2>I'm interested in the space where people, technology, and possibility meet.</h2>
+                <p>My work is rooted in a simple belief: technology should feel useful, not intimidating. From building ventures to teaching AI, I make complex things clear enough to act on.</p>
+                <p><strong>Based in:</strong> Kalaiya, Nepal</p>
+                <div class="cta-group">
+                    <a href="#contact" class="btn btn-outline">More about me ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 & 03 / What I do -->
+    <section id="work">
+        <div class="container">
+            <span class="eyebrow">02 / What I do</span>
+            <h2>Ideas are only valuable when they move.</h2>
+            <p>Three ways I help people and businesses turn a good direction into meaningful progress.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <span class="eyebrow">01</span>
+                    <h3>Build</h3>
+                    <p>I create digital products and ventures designed around real needs, not empty noise.</p>
+                </div>
+                <div class="card">
+                    <span class="eyebrow">02</span>
+                    <h3>Teach</h3>
+                    <p>I make AI and digital skills approachable, practical, and useful from day one.</p>
+                </div>
+                <div class="card">
+                    <span class="eyebrow">03</span>
+                    <h3>Share</h3>
+                    <p>I share the lessons, perspectives, and frameworks that help people think ahead.</p>
+                </div>
+            </div>
+            I cannot view the raw HTML tags of your webpage—only the rendered text content and embedded Base64 images are visible in the webpage context.
+That also confirms why your index.html inside the ZIP file was 533 KB: the four portraits are embedded directly inside the HTML code as data:image/webp;base64,... strings instead of linking to your external images/ folder.
+Here is a clean, lightweight index.html rebuilt with all your exact copy, sections, stats, ventures, and contact details, linked directly to the four .png files inside your images/ folder so your page loads fast:
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaditya Kumar Mandal — Founder, Educator, Builder</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #0f172a;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+        nav a:hover { color: var(--text); }
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .btn:hover { opacity: 0.85; }
+        section {
+            padding: 5.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .eyebrow {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+        h1 {
+            font-size: clamp(2.4rem, 5vw, 3.75rem);
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+        }
+        h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+        .portrait {
+            width: 100%;
+            max-width: 440px;
+            border-radius: 20px;
+            object-fit: cover;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            justify-self: center;
+        }
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.75rem;
+        }
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .grid-2-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            list-style: none;
+            margin: 1.25rem 0 1.75rem;
+        }
+        .pill-list li {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        blockquote {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text);
+            border-left: 3px solid var(--accent);
+            padding-left: 1.25rem;
+            margin: 1.5rem 0;
+        }
+        footer {
+            padding: 3.5rem 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        @media (max-width: 820px) {
+            .grid-2, .grid-3, .grid-2-cards { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            nav a:not(.btn) { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo">AM.</a>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#work">What I do</a>
+                <a href="#ventures">Ventures</a>
+                <a href="#writing">Writing</a>
+                <a href="#contact" class="btn btn-primary">Let's talk</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section>
+        <div class="container grid-2">
+            <div>
+                <span class="eyebrow">Founder · Educator · Builder — Based in Kalaiya, Nepal</span>
+                <h1>Making AI practical for Nepal.</h1>
+                <p>I build businesses, share ideas, and help people turn technology into an advantage.</p>
+                <p><strong>नेपालका लागि AI लाई व्यवहारिक बनाउँदै।</strong></p>
+                <div class="cta-group">
+                    <a href="#ventures" class="btn btn-primary">Explore my work</a>
+                    <a href="#contact" class="btn btn-outline">Start a conversation</a>
+                </div>
+            </div>
+            <img src="images/hero-portrait.png" alt="Aaditya Kumar Mandal in a navy suit and tie" class="portrait">
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="container stats-bar">
+        <div>
+            <div class="stat-num">30M+</div>
+            <div class="stat-label">people reached</div>
+        </div>
+        <div>
+            <div class="stat-num">500K+</div>
+            <div class="stat-label">learners engaged</div>
+        </div>
+        <div>
+            <div class="stat-num">10,000+</div>
+            <div class="stat-label">people trained</div>
+        </div>
+        <div>
+            <div class="stat-num">50+</div>
+            <div class="stat-label">businesses helped</div>
+        </div>
+    </div>
+
+    <!-- 01 / About -->
+    <section id="about">
+        <div class="container grid-2">
+            <img src="images/about-portrait.png" alt="Aaditya Kumar Mandal studio portrait" class="portrait">
+            <div>
+                <span class="eyebrow">01 / A little context · People · Technology · Possibility</span>
+                <h2>I'm interested in the space where people, technology, and possibility meet.</h2>
+                <p>My work is rooted in a simple belief: technology should feel useful, not intimidating. From building ventures to teaching AI, I make complex things clear enough to act on.</p>
+                <p><strong>Based in:</strong> Kalaiya, Nepal</p>
+                <div class="cta-group">
+                    <a href="#contact" class="btn btn-outline">More about me ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 & 03 / What I do -->
+    <section id="work">
+        <div class="container">
+            <span class="eyebrow">02 / What I do</span>
+            <h2>Ideas are only valuable when they move.</h2>
+            <p>Three ways I help people and businesses turn a good direction into meaningful progress.</p>
+
+            <div class="grid-3">
+                <div class="card">
+                    <span class="eyebrow">01</span>
+                    <h3>Build</h3>
+                    <p>I create digital products and ventures designed around real needs, not empty noise.</p>
+                </div>
+                <div class="card">
+                    <span class="eyebrow">02</span>
+                    <h3>Teach</h3>
+                    <p>I make AI and digital skills approachable, practical, and useful from day one.</p>
+                </div>
+                <div class="card">
+                    <span class="eyebrow">03</span>
+                    <h3>Share</h3>
+                    <p>I share the lessons, perspectives, and frameworks that help people think ahead.</p>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 4.5rem;">
+                <div>
+                    <span class="eyebrow">03 / Learn with me</span>
+                    <h3>AI shouldn't feel out of reach.</h3>
+Use code with caution.
+Learn to use AI with confidence, clarity, and a little more curiosity. Practical lessons for the way work is changing.
+• AI for work
+• Business growth
+• Digital skills
+• Future of work
+Join the conversation ↗
+
+
+
+04 / In the field · Learning by doing
+Not just talking about the future. Building a better one.
+“The most useful technology is the kind that gives people more confidence in what they can do.”
+Every project, lesson, and conversation is a chance to make the next step feel possible. Good work starts with a useful question.
+05 / The ecosystem
+Different doors. One direction.
+A growing set of ventures exploring digital growth, education, services, and what comes next.
+01 · DS · Digital growth partner
+Digital Solution
+Practical digital solutions for people and businesses ready to move forward.
+02 · LA · Practical AI education
+Learn AI with Aaditya
+Clear, accessible AI learning for a changing world of work.
+03 · HX · Business ecosystem
+HIMEXA
+A platform in the making for ambitious builders and businesses.
+04 · ID · Service venture
+IDP Service
+Helping people navigate their next opportunity with confidence.
+06 / Notes & ideas · Coming soon
+Things I'm thinking about.
+Perspective
+The practical future of AI in Nepal
+A space for ideas, once published.
+Business
+Building for the people you understand
+New writing is on the way.
+Learning
+Start with one useful AI habit
+More practical notes coming soon.
+07 / Let's connect
+Have a good question?
+Whether you want to talk about an idea, a partnership, or what AI could mean for your work, I'd like to hear from you.
+aadityamandal182@gmail.com
+Stay in the loop: Useful ideas. Occasionally. No noise. Just the occasional useful note.
+AM.
+Building with purpose. Learning in public.
+© 2026 Aaditya Kumar Mandal
+Find me online
+
+LinkedIn (soon) · YouTube (soon) · Instagram (soon)
+
+aadityamandal182@gmail.com
+
+### Quick Tip for Your Images
+Your four `.png` files in the `images/` folder are around **1.8 MB to 2.2 MB each** (8.1 MB total) [0.1.1]. Before uploading to GitHub Pages, running them through a free compressor like [TinyPNG](https://tinypng.com/ "TinyPNG image compressor") or converting them to `.webp` will cut load times on mobile networks from several seconds down to under a second.
+
+<FollowUp>
+Would you like me to add your **WhatsApp link**, switch to a **dark theme**, or adjust any **layout or styling details** in this code?
+</FollowUp>
+
+
+            <div class="grid-2" style="margin-top: 4.5rem;">
+                <div>
+                    <span class="eyebrow">03 / Learn with me</span>
+                    <h3>AI shouldn't feel out of reach.</h3>
