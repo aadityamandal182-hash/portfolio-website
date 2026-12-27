@@ -1,153 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aaditya Kumar Mandal | Personal Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: Arial, sans-serif;
     }
     body {
-      background-color: #f4f7f6;
-      color: #333;
-      line-height: 1.6;
-      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f2f5;
     }
-    .container {
-      max-width: 800px;
-      margin: 30px auto;
+    .login-container {
       background: #ffffff;
-      padding: 40px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    }
-    .header {
-      text-align: center;
-      border-bottom: 2px solid #eaeaea;
-      padding-bottom: 25px;
-      margin-bottom: 25px;
-    }
-    .profile-img {
-      width: 150px;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 4px solid #0066cc;
-      margin-bottom: 15px;
-    }
-    h1 {
-      font-size: 28px;
-      color: #1a1a1a;
-    }
-    .tagline {
-      color: #0066cc;
-      font-weight: 600;
-      margin-top: 5px;
-    }
-    section {
-      margin-bottom: 25px;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 360px;
     }
     h2 {
-      font-size: 20px;
-      color: #0066cc;
-      margin-bottom: 12px;
-      border-left: 4px solid #0066cc;
-      padding-left: 10px;
-    }
-    .details-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .details-grid p {
-      background: #f9fbfb;
-      padding: 10px;
-      border-radius: 6px;
-    }
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      list-style: none;
-    }
-    .skills-list li {
-      background: #e6f0fa;
-      color: #0066cc;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .footer {
+      margin-top: 0;
       text-align: center;
-      margin-top: 30px;
-      font-size: 14px;
-      color: #777;
+      color: #333;
     }
-    @media (max-width: 600px) {
-      .details-grid {
-        grid-template-columns: 1fr;
-      }
+    .input-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-size: 14px;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- Header & Photo -->
-    <div class="header">
-      <img src="hero-portrait.png" alt="Aaditya Kumar Mandal" class="profile-img" />
-      <h1>Aaditya Kumar Mandal</h1>
-      <p class="tagline">Accounting & Finance Student | B.Com</p>
-    </div>
-
-    <!-- About Me -->
-    <section>
-      <h2>About Me</h2>
-      <p>
-        Hello! I am Aaditya Kumar Mandal from Kalaiya, Bara, Nepal. I have a strong interest in accounting, financial management, taxation, and office administration. I am dedicated to building accurate financial records and continuously improving my technical skills.
-      </p>
-    </section>
-
-    <!-- Personal Details -->
-    <section>
-      <h2>Personal Details</h2>
-      <div class="details-grid">
-        <p><strong>Full Name:</strong> Aaditya Kumar Mandal</p>
-        <p><strong>Address:</strong> Kalaiya, Bara, Nepal</p>
-        <p><strong>Email:</strong> [aadityamandal182@gmail.com]</p>
-        <p><strong>Phone:</strong> [+977-9708548678]</p>
-        <p><strong>Languages:</strong> Hindi, English, Bhojpuri</p>
-        <p><strong>Website:</strong> aadityakmandal.com.np</p>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" required>
       </div>
-    </section>
-
-    <!-- Education -->
-    <section>
-      <h2>Education</h2>
-      <p><strong>Bachelor of Commerce (B.Com)</strong> — [RamRaja (M.B.S) Multiply Campus Kalaiya-06, Bara ]</p>
-      <p><strong>+2 Management / Higher Secondary</strong> — [Bal Ekta English Boarding School Bara pvt.Ltd, Kalaiya-6(Bara) Nepal]</p>
-    </section>
-
-    <!-- Skills -->
-    <section>
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li>Accounting</li>
-        <li>Basic of Communiction</li>
-        <li>Microsoft Excel</li>
-     
-      </ul>
-    </section>
-
-    <div class="footer">
-      &copy; 2026 Aaditya Kumar Mandal. All rights reserved.
-    </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit">Sign In</button>
+      <p class="error" id="errorMsg">Invalid username or password.</p>
+    </form>
   </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(event) {
+      event.preventDefault(); // Stops the page from refreshing
+
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      const errorMsg = document.getElementById('errorMsg');
+
+      // Example demo credentials
+      if (user === 'admin' && pass === '1234') {
+        alert('Login successful!');
+        // window.location.href = 'dashboard.html'; // Redirect to another page
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
 
 </body>
 </html>
