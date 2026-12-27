@@ -1,109 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background-color: #f0f2f5;
-    }
-    .login-container {
-      background: #ffffff;
-      padding: 30px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      width: 100%;
-      max-width: 360px;
-    }
-    h2 {
-      margin-top: 0;
-      text-align: center;
-      color: #333;
-    }
-    .input-group {
-      margin-bottom: 15px;
-    }
-    label {
-      display: block;
-      margin-bottom: 5px;
-      color: #555;
-      font-size: 14px;
-    }
-    input[type="text"],
-    input[type="password"] {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      font-size: 14px;
-    }
-    button {
-      width: 100%;
-      padding: 10px;
-      background-color: #007bff;
-      border: none;
-      border-radius: 5px;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #0056b3;
-    }
-    .error {
-      color: red;
-      font-size: 13px;
-      margin-top: 10px;
-      text-align: center;
-      display: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aaditya Kumar Mandal - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: #1a252f;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1a252f;
+            margin-bottom: 15px;
+        }
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        .section {
+            text-align: left;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .section h2 {
+            color: #1a252f;
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="login-container">
-    <h2>Login</h2>
-    <form id="loginForm">
-      <div class="input-group">
-        <label for="username">Username or Email</label>
-        <input type="text" id="username" required>
-      </div>
-      <div class="input-group">
-        <label for="password">Password</label>
-        <input type="password" id="password" required>
-      </div>
-      <button type="submit">Sign In</button>
-      <p class="error" id="errorMsg">Invalid username or password.</p>
-    </form>
-  </div>
+    <header>
+        <h2>Welcome to My Portfolio</h2>
+    </header>
 
-  <script>
-    document.getElementById('loginForm').addEventListener('submit', function(event) {
-      event.preventDefault(); // Stops the page from refreshing
+    <div class="container">
+        <!-- Photo file ka naam GitHub folder ke naam se match hona chahiye -->
+        <img src="hero-portrait.png" alt="Profile Photo" class="profile-img">
+        
+        <h1>Aaditya K. Mandal</h1>
+        <p class="subtitle">Commerce Graduate | Accounting & Finance</p>
 
-      const user = document.getElementById('username').value;
-      const pass = document.getElementById('password').value;
-      const errorMsg = document.getElementById('errorMsg');
+        <div class="section">
+            <h2>About Me</h2>
+            <p>Hello! I am Aaditya Kumar Mandal. Welcome to my personal website. Here you can find details about my skills, education, and work experience.</p>
+        </div>
 
-      // Example demo credentials
-      if (user === 'admin' && pass === '1234') {
-        alert('Login successful!');
-        // window.location.href = 'dashboard.html'; // Redirect to another page
-      } else {
-        errorMsg.style.display = 'block';
-      }
-    });
-  </script>
+        <div class="section">
+            <h2>Skills</h2>
+            <p>Accounting, Basic of Computer, MS Excel,</p>
+        </div>
+
+        <div class="section">
+            <h2>Contact</h2>
+            <p>Website: aadityakmandal.com.np</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Aaditya Kumar Mandal. All Rights Reserved.
+    </footer>
 
 </body>
 </html>
