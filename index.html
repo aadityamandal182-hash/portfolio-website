@@ -4,164 +4,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Fire TopUp Admin</title>
+<title>Gaming TopUp Nepal</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #090817;
-    color: white;
-}
-
-header {
-    background: #151126;
-    padding: 20px;
-    text-align: center;
-    border-bottom: 2px solid #a020f0;
-}
-
-header h1 {
-    color: #ffcc00;
-}
-
-header p {
-    margin-top: 8px;
-    color: #ccc;
-}
-
-.container {
-    max-width: 950px;
-    margin: 30px auto;
-    padding: 20px;
-}
-
-.login-box {
-    max-width: 420px;
-    margin: 60px auto;
-    background: #17132b;
-    padding: 35px;
-    border: 2px solid #a020f0;
-    border-radius: 15px;
-    box-shadow: 0 0 25px #a020f055;
-}
-
-h2 {
-    text-align: center;
-    color: #ffcc00;
-    margin-bottom: 25px;
-}
-
-input, select {
-    width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    border-radius: 7px;
-    border: 1px solid #555;
-    background: #0d0b1c;
-    color: white;
-    font-size: 16px;
-}
-
-button {
-    padding: 12px 18px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-    background: #ffcc00;
-    color: #111;
-    margin: 5px;
-}
-
-button:hover {
-    background: #ffaa00;
-}
-
-.login-btn {
-    width: 100%;
-    margin-top: 15px;
-    font-size: 18px;
-}
-
-.panel {
-    background: #17132b;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 12px;
-    border: 1px solid #39304e;
-}
-
-.panel h3 {
-    color: #ffcc00;
-    margin-bottom: 15px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.stat {
-    padding: 20px;
-    background: #251b3d;
-    border-radius: 10px;
-    text-align: center;
-}
-
-.stat h3 {
-    color: #ffcc00;
-    font-size: 25px;
-    margin-top: 10px;
-}
-
-.item {
-    background: #251b3d;
-    padding: 15px;
-    margin: 10px 0;
-    border-radius: 8px;
-    overflow-wrap: anywhere;
-}
-
-.hidden {
-    display: none;
-}
-
-.danger {
-    background: #ff4444;
-    color: white;
-}
-
-.green {
-    background: #00cc77;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #aaa;
-}
-
-@media(max-width:600px) {
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .container {
-        padding: 12px;
-    }
-
-    .login-box {
-        margin: 30px 10px;
-        padding: 25px;
-    }
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0c1020;color:white}
+header{background:#171b32;padding:22px;text-align:center;border-bottom:3px solid #ffcc00}
+header h1{color:#ffcc00}
+header p{margin-top:8px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;background:#222741;padding:15px}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+nav a:hover{color:#ffcc00}
+.hero{text-align:center;padding:45px 20px;background:linear-gradient(135deg,#21123f,#10172b)}
+.hero h2{color:#ffcc00;font-size:34px;margin-bottom:15px}
+button,.btn{background:#ffcc00;color:#111;padding:12px 18px;border:0;border-radius:7px;cursor:pointer;font-weight:bold;margin:5px;text-decoration:none}
+button:hover{background:#ffaa00}
+section{padding:30px 5%;max-width:1200px;margin:auto}
+section h2{color:#ffcc00;margin-bottom:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:#1b2138;padding:22px;border-radius:12px;text-align:center;border:1px solid #353b54}
+.card h3{color:#ffcc00;margin:12px 0}
+.card p{margin:10px}
+.price{font-size:22px;color:#00e6a0;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #555;border-radius:6px;background:#11172a;color:white}
+.panel{background:#1b2138;padding:22px;border-radius:12px;margin-bottom:20px}
+.item{background:#252d48;padding:15px;margin:10px 0;border-radius:8px;overflow-wrap:anywhere}
+.hidden{display:none}
+.green{background:#00cc88}
+.red{background:#e44;color:white}
+footer{text-align:center;padding:25px;background:#171b32;line-height:2}
+#admin{border-top:2px solid #ffcc00}
+@media(max-width:600px){.hero h2{font-size:27px}section{padding:25px 12px}}
+@media print{
+body{background:white;color:black}
+header,nav,.hero,#order,#admin,footer,.no-print{display:none!important}
+section{display:block!important;padding:10px}
+section h2{color:black}
+.products{display:block}
+.card{border:1px solid #aaa;background:white;color:black;display:flex;justify-content:space-between;align-items:center;padding:10px;margin:5px 0}
+.card button{display:none}
+.card h3,.card .price{color:black}
 }
 </style>
 </head>
@@ -169,109 +51,108 @@ footer {
 <body>
 
 <header>
-    <h1>🔥 FREE FIRE TOP-UP</h1>
-    <p>ADMINISTRATOR CONTROL PANEL</p>
+<h1>🎮 GAMING TOPUP NEPAL</h1>
+<p>FREE FIRE DIAMONDS | MEMBERSHIP | PUBG UC</p>
+<p>Fast Service • Trusted Top-Up • Nepal</p>
 </header>
 
-<!-- ADMIN LOGIN -->
+<nav>
+<a href="#home">Home</a>
+<a href="#diamonds">Diamonds</a>
+<a href="#membership">Membership</a>
+<a href="#pubg">PUBG UC</a>
+<a href="#order">Order</a>
+<a href="#admin">Admin Login</a>
+</nav>
 
-<div class="container" id="loginPage">
-
-    <div class="login-box">
-
-        <h2>👑 Admin Login</h2>
-
-        <input id="username"
-               placeholder="Admin Username">
-
-        <input id="password"
-               type="password"
-               placeholder="Admin Password">
-
-        <button class="login-btn" onclick="login()">
-            🔐 LOGIN
-        </button>
-
-        <p id="error"
-           style="color:red;text-align:center;margin-top:15px">
-        </p>
-
-    </div>
-
+<div class="hero" id="home">
+<h2>FREE FIRE & PUBG TOP-UP</h2>
+<p>Play More, Pay Less!</p>
+<p>WhatsApp Support: 9708548678</p>
+<br>
+<a class="btn" href="#diamonds">Buy Top-Up</a>
+<button onclick="window.print()">🖨 Print Price List</button>
 </div>
 
-<!-- ADMIN DASHBOARD -->
+<section id="diamonds">
+<h2>💎 Free Fire Diamonds</h2>
+<div class="products" id="diamondProducts"></div>
+</section>
 
-<div class="container hidden" id="dashboard">
+<section id="membership">
+<h2>👑 Free Fire Membership</h2>
+<div class="products" id="memberProducts"></div>
+</section>
 
-    <h2>ADMIN DASHBOARD</h2>
+<section id="pubg">
+<h2>🎮 PUBG Mobile UC</h2>
+<div class="products" id="pubgProducts"></div>
+</section>
 
-    <div class="stats">
+<section id="order">
+<h2>🛒 Place Your Order</h2>
+<div class="panel">
+<p id="cart">No product selected</p>
+<input id="uid" placeholder="Game Player UID">
+<input id="phone" placeholder="Your WhatsApp Number">
+<input id="customerName" placeholder="Customer Name">
+<button onclick="checkout()">Order on WhatsApp</button>
+<button onclick="clearCart()" class="red">Clear Cart</button>
+</div>
+</section>
 
-        <div class="stat">
-            Total Products
-            <h3 id="totalProducts">0</h3>
-        </div>
+<section id="admin">
+<h2>🔐 Administration Login</h2>
 
-        <div class="stat">
-            Total Orders
-            <h3 id="totalOrders">0</h3>
-        </div>
+<div class="panel" id="loginPanel">
+<input id="username" placeholder="Admin Username">
+<input id="password" type="password" placeholder="Admin Password">
+<button onclick="login()">Admin Login</button>
+<p id="loginMsg"></p>
+</div>
 
-        <div class="stat">
-            Pending Orders
-            <h3 id="pendingOrders">0</h3>
-        </div>
+<div id="dashboard" class="hidden">
 
-    </div>
+<div class="panel">
+<h2>Admin Dashboard</h2>
+<p>Total Products: <span id="count"></span></p>
+<p>Total Orders: <span id="orderCount"></span></p>
+<button onclick="logout()" class="red">Logout</button>
+</div>
 
-    <!-- ADD PRODUCT -->
+<div class="panel">
+<h2>Add / Edit Product</h2>
+<input id="pname" placeholder="Product Name">
+<select id="category">
+<option>Diamonds</option>
+<option>Weekly Membership</option>
+<option>Monthly Membership</option>
+<option>Weekly Lite</option>
+<option>PUBG UC</option>
+</select>
+<input id="pprice" type="number" placeholder="Price NPR">
+<button onclick="saveProduct()">Save Product</button>
+<button onclick="cancelEdit()">Cancel Edit</button>
+</div>
 
-    <div class="panel">
+<div class="panel">
+<h2>Manage Products</h2>
+<div id="manageProducts"></div>
+</div>
 
-        <h3>💎 Add Diamond Package</h3>
-
-        <input id="productName"
-               placeholder="Package Name (100 Diamonds)">
-
-        <input id="productPrice"
-               type="number"
-               placeholder="Price in NPR">
-
-        <button onclick="addProduct()">
-            + Add Package
-        </button>
-
-    </div>
-
-    <!-- PRODUCTS -->
-
-    <div class="panel">
-
-        <h3>📦 Manage Packages</h3>
-
-        <div id="products"></div>
-
-    </div>
-
-    <!-- ORDERS -->
-
-    <div class="panel">
-
-        <h3>🛒 Customer Orders</h3>
-
-        <div id="orders"></div>
-
-    </div>
-
-    <button class="danger" onclick="logout()">
-        LOGOUT
-    </button>
+<div class="panel">
+<h2>Customer Orders</h2>
+<div id="manageOrders"></div>
+</div>
 
 </div>
+</section>
 
 <footer>
-    Free Fire TopUp Admin © 2026
+<h3>GAMING TOPUP NEPAL</h3>
+<p>Free Fire & PUBG Mobile Top-Up</p>
+<p>WhatsApp Support: 9708548678</p>
+<p>© 2026 Gaming TopUp Nepal</p>
 </footer>
 
 <script>
@@ -280,216 +161,202 @@ footer {
 // Username: admin
 // Password: 1234
 
-let productList = JSON.parse(
-    localStorage.getItem("ff_products")
-) || [
-    {id:1,name:"100 Diamonds",price:100},
-    {id:2,name:"310 Diamonds",price:300},
-    {id:3,name:"520 Diamonds",price:500},
-    {id:4,name:"1060 Diamonds",price:1000}
+const WA = "9779708548678";
+
+let products = JSON.parse(localStorage.getItem("topupProducts")) || [
+{id:1,name:"100 Diamonds",category:"Diamonds",price:100},
+{id:2,name:"310 Diamonds",category:"Diamonds",price:300},
+{id:3,name:"520 Diamonds",category:"Diamonds",price:500},
+{id:4,name:"Weekly Membership",category:"Weekly Membership",price:250},
+{id:5,name:"Monthly Membership",category:"Monthly Membership",price:950},
+{id:6,name:"Weekly Lite",category:"Weekly Lite",price:150},
+{id:7,name:"60 UC",category:"PUBG UC",price:310},
+{id:8,name:"120 UC",category:"PUBG UC",price:480},
+{id:9,name:"300 + 25 UC",category:"PUBG UC",price:1250}
 ];
 
-let orderList = JSON.parse(
-    localStorage.getItem("ff_orders")
-) || [];
+let orders = JSON.parse(localStorage.getItem("topupOrders")) || [];
+let cart = [];
+let editId = null;
 
-function saveData() {
-    localStorage.setItem(
-        "ff_products",
-        JSON.stringify(productList)
-    );
-
-    localStorage.setItem(
-        "ff_orders",
-        JSON.stringify(orderList)
-    );
+function persist(){
+localStorage.setItem("topupProducts",JSON.stringify(products));
+localStorage.setItem("topupOrders",JSON.stringify(orders));
 }
 
-function login() {
-
-    let u = document.getElementById("username").value;
-    let p = document.getElementById("password").value;
-
-    if(u === "admin" && p === "1234") {
-
-        document.getElementById("loginPage")
-        .classList.add("hidden");
-
-        document.getElementById("dashboard")
-        .classList.remove("hidden");
-
-        render();
-
-    } else {
-
-        document.getElementById("error")
-        .innerText = "Invalid Username or Password!";
-    }
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
-function logout() {
-
-    document.getElementById("dashboard")
-    .classList.add("hidden");
-
-    document.getElementById("loginPage")
-    .classList.remove("hidden");
-
-    document.getElementById("password").value = "";
+function card(p){
+return `<div class="card">
+<div>
+<h3>${safe(p.name)}</h3>
+<p>${safe(p.category)}</p>
+<p class="price">Rs ${p.price}</p>
+</div>
+<button onclick="addCart(${p.id})">Add to Cart</button>
+</div>`;
 }
 
-function addProduct() {
+function render(){
+document.getElementById("diamondProducts").innerHTML=
+products.filter(p=>p.category==="Diamonds").map(card).join("");
 
-    let name = document.getElementById("productName").value;
+document.getElementById("memberProducts").innerHTML=
+products.filter(p=>p.category.includes("Membership")||
+p.category==="Weekly Lite").map(card).join("");
 
-    let price = Number(
-        document.getElementById("productPrice").value
-    );
+document.getElementById("pubgProducts").innerHTML=
+products.filter(p=>p.category==="PUBG UC").map(card).join("");
 
-    if(!name || price <= 0) {
-        alert("Enter package name and valid price!");
-        return;
-    }
+document.getElementById("count").innerText=products.length;
+document.getElementById("orderCount").innerText=orders.length;
 
-    productList.push({
-        id:Date.now(),
-        name:name,
-        price:price
-    });
+document.getElementById("manageProducts").innerHTML=
+products.map(p=>`<div class="item">
+${safe(p.name)} - Rs ${p.price} (${safe(p.category)})
+<button onclick="editProduct(${p.id})">Edit</button>
+<button class="red" onclick="deleteProduct(${p.id})">Delete</button>
+</div>`).join("");
 
-    saveData();
-    render();
-
-    document.getElementById("productName").value = "";
-    document.getElementById("productPrice").value = "";
-
-    alert("Package Added Successfully!");
+document.getElementById("manageOrders").innerHTML=
+orders.map(o=>`<div class="item">
+Order #${o.id}<br>
+Customer: ${safe(o.customer)}<br>
+UID: ${safe(o.uid)}<br>
+Phone: ${safe(o.phone)}<br>
+Product: ${safe(o.product)}<br>
+Price: Rs ${o.price}<br>
+Status: ${safe(o.status)}
+<button class="green" onclick="completeOrder(${o.id})">Completed</button>
+<button class="red" onclick="deleteOrder(${o.id})">Delete</button>
+</div>`).join("")||"No orders yet";
 }
 
-function deleteProduct(id) {
-
-    if(confirm("Delete this package?")) {
-
-        productList = productList.filter(
-            p => p.id !== id
-        );
-
-        saveData();
-        render();
-    }
+function addCart(id){
+let p=products.find(x=>x.id===id);
+if(p)cart.push(p);
+showCart();
 }
 
-function editProduct(id) {
-
-    let p = productList.find(x => x.id === id);
-
-    let newName = prompt("Package Name:",p.name);
-
-    if(newName === null || !newName.trim()) return;
-
-    let newPrice = prompt("Price:",p.price);
-
-    if(newPrice === null || Number(newPrice) <= 0) return;
-
-    p.name = newName.trim();
-    p.price = Number(newPrice);
-
-    saveData();
-    render();
+function showCart(){
+document.getElementById("cart").innerHTML=
+cart.length?cart.map(p=>`${safe(p.name)} - Rs ${p.price}`).join("<br>")+
+"<br><b>Total: Rs "+cart.reduce((s,p)=>s+p.price,0)+"</b>":
+"No product selected";
 }
 
-function changeStatus(id) {
-
-    let o = orderList.find(x => x.id === id);
-
-    if(o) {
-        o.status = o.status === "Pending"
-        ? "Completed"
-        : "Pending";
-    }
-
-    saveData();
-    render();
+function clearCart(){
+cart=[];
+showCart();
 }
 
-function deleteOrder(id) {
+function checkout(){
+let uid=document.getElementById("uid").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let customer=document.getElementById("customerName").value.trim();
 
-    if(confirm("Delete this order?")) {
-
-        orderList = orderList.filter(
-            o => o.id !== id
-        );
-
-        saveData();
-        render();
-    }
+if(!cart.length||!uid||!phone||!customer){
+alert("Select product and fill all customer details!");
+return;
 }
 
-function render() {
+let total=cart.reduce((s,p)=>s+p.price,0);
+let message=`Gaming TopUp Order%0AName: ${customer}%0AUID: ${uid}%0APhone: ${phone}%0AProducts: ${cart.map(p=>p.name).join(", ")}%0ATotal: Rs ${total}`;
 
-    document.getElementById("totalProducts")
-    .innerText = productList.length;
+cart.forEach(p=>{
+orders.push({
+id:Date.now()+Math.floor(Math.random()*1000),
+customer,uid,phone,
+product:p.name,
+price:p.price,
+status:"Pending"
+});
+});
 
-    document.getElementById("totalOrders")
-    .innerText = orderList.length;
+persist();
+render();
+cart=[];
+showCart();
 
-    document.getElementById("pendingOrders")
-    .innerText = orderList.filter(
-        o => o.status === "Pending"
-    ).length;
-
-    document.getElementById("products").innerHTML =
-    productList.map(p => `
-        <div class="item">
-            <h3>${escapeHTML(p.name)}</h3>
-            <p>Price: Rs ${p.price}</p>
-
-            <button onclick="editProduct(${p.id})">
-                Edit
-            </button>
-
-            <button class="danger"
-            onclick="deleteProduct(${p.id})">
-                Delete
-            </button>
-        </div>
-    `).join("");
-
-    document.getElementById("orders").innerHTML =
-    orderList.map(o => `
-        <div class="item">
-            <h3>Order #${o.id}</h3>
-            <p>Package: ${escapeHTML(o.product)}</p>
-            <p>Player UID: ${escapeHTML(o.uid)}</p>
-            <p>Phone: ${escapeHTML(o.phone)}</p>
-            <p>Price: Rs ${o.price}</p>
-            <p>Status: ${o.status}</p>
-
-            <button class="green"
-            onclick="changeStatus(${o.id})">
-                Change Status
-            </button>
-
-            <button class="danger"
-            onclick="deleteOrder(${o.id})">
-                Delete Order
-            </button>
-        </div>
-    `).join("") || "<p>No customer orders yet.</p>";
+window.open("https://wa.me/"+WA+"?text="+message,"_blank");
 }
 
-function escapeHTML(s) {
-    return String(s).replace(/[&<>"']/g, c => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-    }[c]));
+function login(){
+if(document.getElementById("username").value==="admin"&&
+document.getElementById("password").value==="1234"){
+document.getElementById("loginPanel").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+render();
+}else{
+document.getElementById("loginMsg").innerText="Invalid Login";
+}
+}
+
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("loginPanel").classList.remove("hidden");
+}
+
+function saveProduct(){
+let name=document.getElementById("pname").value.trim();
+let category=document.getElementById("category").value;
+let price=Number(document.getElementById("pprice").value);
+
+if(!name||price<=0){
+alert("Enter product name and valid price");
+return;
+}
+
+if(editId){
+let p=products.find(x=>x.id===editId);
+p.name=name;p.category=category;p.price=price;
+}else{
+products.push({id:Date.now(),name,category,price});
+}
+
+persist();render();cancelEdit();
+}
+
+function editProduct(id){
+let p=products.find(x=>x.id===id);
+editId=id;
+document.getElementById("pname").value=p.name;
+document.getElementById("category").value=p.category;
+document.getElementById("pprice").value=p.price;
+}
+
+function cancelEdit(){
+editId=null;
+document.getElementById("pname").value="";
+document.getElementById("pprice").value="";
+}
+
+function deleteProduct(id){
+if(confirm("Delete product?")){
+products=products.filter(p=>p.id!==id);
+persist();render();
+}
+}
+
+function completeOrder(id){
+let o=orders.find(x=>x.id===id);
+if(o)o.status="Completed";
+persist();render();
+}
+
+function deleteOrder(id){
+if(confirm("Delete order?")){
+orders=orders.filter(o=>o.id!==id);
+persist();render();
+}
 }
 
 render();
-
 </script>
 
 </body>
