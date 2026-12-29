@@ -106,6 +106,25 @@ function loginDemo(event) {
     alert("Demo login only. Connect PHP and MySQL to verify admin credentials and OTP securely.");
 }
 </script>
+    <script>
+function loginDemo(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const otp = document.getElementById("otp").value;
+
+    if (
+        username === "admin" &&
+        password === "225588" &&
+        otp === "258258"
+    ) {
+        alert("Demo login successful!");
+    } else {
+        alert("Wrong username, password or OTP!");
+    }
+}
+</script>
 
 </body>
 </html>
