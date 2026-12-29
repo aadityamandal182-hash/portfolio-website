@@ -3,45 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>College & Customer Portal</title>
+  <title>WorldLink Customer Portal</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body {
-      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      background: linear-gradient(135deg, #004a99, #0073e6);
       min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
     }
     .box {
-      background: #fff; width: 100%; max-width: 550px; padding: 30px;
+      background: #fff; width: 100%; max-width: 560px; padding: 30px;
       border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .brand-header {
+      text-align: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #eee;
+    }
+    .brand-header h1 {
+      color: #004a99; font-size: 26px; letter-spacing: 0.5px;
+    }
+    .brand-header p {
+      color: #666; font-size: 13px; margin-top: 4px;
     }
     .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #eee; }
     .tab {
       flex: 1; text-align: center; padding: 10px; cursor: pointer;
       font-weight: bold; color: #666;
     }
-    .tab.active { color: #1e3c72; border-bottom: 3px solid #1e3c72; }
+    .tab.active { color: #004a99; border-bottom: 3px solid #004a99; }
     form { display: none; flex-direction: column; }
     form.active { display: flex; }
-    h2, h3 { margin-bottom: 12px; color: #1e3c72; text-align: center; }
+    h2, h3 { margin-bottom: 12px; color: #004a99; text-align: center; }
     h3 { text-align: left; font-size: 16px; margin-top: 18px; }
-    input {
+    input, select {
       padding: 12px; margin-bottom: 14px; border: 1px solid #ccc;
-      border-radius: 6px; font-size: 14px;
+      border-radius: 6px; font-size: 14px; background: #fff;
     }
     button {
-      padding: 12px; background: #1e3c72; color: white; border: none;
+      padding: 12px; background: #004a99; color: white; border: none;
       border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;
     }
-    button:hover { background: #2a5298; }
+    button:hover { background: #005bb5; }
     .msg { text-align: center; margin-top: 10px; font-size: 14px; font-weight: bold; }
     #dashboard { display: none; }
     .info-card {
-      background: #f4f7fc; padding: 15px; border-radius: 8px;
-      border-left: 4px solid #1e3c72; line-height: 1.6; font-size: 14px;
+      background: #f0f6ff; padding: 15px; border-radius: 8px;
+      border-left: 4px solid #004a99; line-height: 1.7; font-size: 14px;
     }
     .notice-box {
       background: #fff8e6; padding: 12px; border-radius: 8px;
-      border-left: 4px solid #f0ad4e; font-size: 13px; color: #555;
+      border-left: 4px solid #f0ad4e; font-size: 13px; color: #555; line-height: 1.5;
     }
     table {
       width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px;
@@ -49,7 +58,7 @@
     th, td {
       border: 1px solid #ddd; padding: 8px; text-align: left;
     }
-    th { background: #1e3c72; color: white; }
+    th { background: #004a99; color: white; }
     tr:nth-child(even) { background: #f9f9f9; }
     .logout-btn { background: #d9534f; width: 100%; margin-top: 20px; }
     .logout-btn:hover { background: #c9302c; }
@@ -58,17 +67,23 @@
 <body>
 
   <div class="box">
+    <!-- Header -->
+    <div class="brand-header">
+      <h1>WorldLink Customer Portal</h1>
+      <p>Internet & NETTV Self-Care Portal (Demo)</p>
+    </div>
+
     <!-- Login & Register Section -->
     <div id="authSection">
       <div class="tabs">
-        <div class="tab active" id="loginTab" onclick="switchTab('login')">Login</div>
-        <div class="tab" id="registerTab" onclick="switchTab('register')">Register</div>
+        <div class="tab active" id="loginTab" onclick="switchTab('login')">Customer Login</div>
+        <div class="tab" id="registerTab" onclick="switchTab('register')">New Connection / Register</div>
       </div>
 
       <!-- Login Form -->
       <form id="loginForm" class="active" onsubmit="loginUser(event)">
-        <h2>Portal Login</h2>
-        <input type="text" id="loginId" placeholder="Student / Customer ID वा Email" required>
+        <h2>Welcome Back</h2>
+        <input type="text" id="loginId" placeholder="WorldLink Username, Mobile, वा Email" required>
         <input type="password" id="loginPass" placeholder="Password" required>
         <button type="submit">Login</button>
         <div class="msg" id="loginMsg"></div>
@@ -76,38 +91,47 @@
 
       <!-- Register Form -->
       <form id="registerForm" onsubmit="registerUser(event)">
-        <h2>नयाँ खाता (Register)</h2>
-        <input type="text" id="regName" placeholder="पूरा नाम (Full Name)" required>
-        <input type="text" id="regId" placeholder="Student Roll No. / Customer ID" required>
+        <h2>नयाँ ग्राहक दर्ता (Register)</h2>
+        <input type="text" id="regName" placeholder="ग्राहकको पूरा नाम (Full Name)" required>
+        <input type="text" id="regId" placeholder="WorldLink Username / Customer ID" required>
+        <input type="tel" id="regPhone" placeholder="Mobile Number (98XXXXXXXX)" required>
+        <select id="regPlan" required>
+          <option value="">-- Internet Package छान्नुहोस् --</option>
+          <option value="50 Mbps Fiber">50 Mbps Fiber</option>
+          <option value="100 Mbps Fiber + NETTV">100 Mbps Fiber + NETTV</option>
+          <option value="200 Mbps Fiber + NETTV">200 Mbps Fiber + NETTV</option>
+          <option value="300 Mbps Fiber + NETTV">300 Mbps Fiber + NETTV</option>
+        </select>
         <input type="email" id="regEmail" placeholder="Email Address" required>
         <input type="password" id="regPass" placeholder="Password बनाउनुहोस्" required>
-        <button type="submit">Register</button>
+        <button type="submit">Register Account</button>
         <div class="msg" id="regMsg"></div>
       </form>
     </div>
 
     <!-- Login पछि खुल्ने Dashboard -->
     <div id="dashboard">
-      <h2>Portal Dashboard</h2>
+      <h2>My WorldLink Dashboard</h2>
       
-      <!-- आफ्नो प्रोफाइल -->
+      <!-- ग्राहकको प्रोफाइल -->
       <div class="info-card" id="profileInfo"></div>
 
       <!-- Notice Board -->
-      <h3>📢 सूचना पाटी (Notice Board)</h3>
+      <h3>📢 सूचना तथा सपोर्ट (Notice & Support)</h3>
       <div class="notice-box">
-        • पोर्टलमा स्वागत छ! आफ्नो ID र विवरण सुरक्षित राख्नुहोला।<br>
-        • नयाँ शुल्क तथा परीक्षा तालिका छिट्टै अपडेट हुनेछ।
+        • तपाईँको फाइबर इन्टरनेट सेवा सुचारु (Active) छ।<br>
+        • ग्राहक सेवा (24/7 Support): 01-5970050 / 9801523050
       </div>
 
-      <!-- सब दर्ता भएका युजरको टेबल -->
-      <h3>📋 दर्ता भएका सदस्यहरू (Registered List)</h3>
+      <!-- सब दर्ता भएका ग्राहकको लिस्ट -->
+      <h3>📋 दर्ता भएका ग्राहकहरू (Customer List)</h3>
       <table>
         <thead>
           <tr>
             <th>नाम (Name)</th>
-            <th>ID / Roll No</th>
-            <th>Email</th>
+            <th>Username / ID</th>
+            <th>Package</th>
+            <th>Mobile</th>
           </tr>
         </thead>
         <tbody id="userTableBody"></tbody>
@@ -129,19 +153,21 @@
       e.preventDefault();
       const name = document.getElementById('regName').value.trim();
       const id = document.getElementById('regId').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const plan = document.getElementById('regPlan').value;
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const pass = document.getElementById('regPass').value;
 
-      let users = JSON.parse(localStorage.getItem('portalUsers')) || [];
+      let users = JSON.parse(localStorage.getItem('wlinkUsers')) || [];
 
-      if (users.some(u => u.email === email || u.id === id)) {
+      if (users.some(u => u.email === email || u.id.toLowerCase() === id.toLowerCase() || u.phone === phone)) {
         document.getElementById('regMsg').style.color = "red";
-        document.getElementById('regMsg').innerText = "यो Email वा ID पहिले नै दर्ता छ!";
+        document.getElementById('regMsg').innerText = "यो Username, Mobile वा Email पहिले नै दर्ता छ!";
         return;
       }
 
-      users.push({ name, id, email, pass });
-      localStorage.setItem('portalUsers', JSON.stringify(users));
+      users.push({ name, id, phone, plan, email, pass });
+      localStorage.setItem('wlinkUsers', JSON.stringify(users));
 
       document.getElementById('regMsg').style.color = "green";
       document.getElementById('regMsg').innerText = "दर्ता सफल भयो! अब Login गर्नुहोस्।";
@@ -154,15 +180,17 @@
       const loginInput = document.getElementById('loginId').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value;
 
-      let users = JSON.parse(localStorage.getItem('portalUsers')) || [];
-      const user = users.find(u => (u.email === loginInput || u.id.toLowerCase() === loginInput) && u.pass === pass);
+      let users = JSON.parse(localStorage.getItem('wlinkUsers')) || [];
+      const user = users.find(u =>
+        (u.email === loginInput || u.id.toLowerCase() === loginInput || u.phone === loginInput) && u.pass === pass
+      );
 
       if (user) {
-        localStorage.setItem('currentUser', JSON.stringify(user));
+        localStorage.setItem('currentWlinkUser', JSON.stringify(user));
         showDashboard(user);
       } else {
         document.getElementById('loginMsg').style.color = "red";
-        document.getElementById('loginMsg').innerText = "ID/Email वा Password मिलेन!";
+        document.getElementById('loginMsg').innerText = "Username/Mobile/Email वा Password मिलेन!";
       }
     }
 
@@ -171,33 +199,35 @@
       document.getElementById('dashboard').style.display = 'block';
       
       document.getElementById('profileInfo').innerHTML = `
-        <strong>स्वागत छ:</strong> ${user.name}<br>
-        <strong>ID / Roll No:</strong> ${user.id}<br>
+        <strong>ग्राहकको नाम:</strong> ${user.name}<br>
+        <strong>Username / ID:</strong> ${user.id}<br>
+        <strong>Mobile No:</strong> ${user.phone}<br>
+        <strong>Active Plan:</strong> ${user.plan} ✅<br>
         <strong>Email:</strong> ${user.email}
       `;
 
-      // सब दर्ता भएका युजरको लिस्ट टेबलमा देखाउने
-      let users = JSON.parse(localStorage.getItem('portalUsers')) || [];
+      let users = JSON.parse(localStorage.getItem('wlinkUsers')) || [];
       const tbody = document.getElementById('userTableBody');
       tbody.innerHTML = users.map(u => `
         <tr>
           <td>${u.name}</td>
           <td>${u.id}</td>
-          <td>${u.email}</td>
+          <td>${u.plan}</td>
+          <td>${u.phone}</td>
         </tr>
       `).join('');
     }
 
     function logoutUser() {
-      localStorage.removeItem('currentUser');
-      document.getElementById('dashboard').style.display = 'active';
+      localStorage.removeItem('currentWlinkUser');
+      document.getElementById('dashboard').style.display = 'none';
       document.getElementById('authSection').style.display = 'block';
       document.getElementById('loginForm').reset();
       document.getElementById('loginMsg').innerText = "";
     }
 
     window.onload = function() {
-      const activeUser = JSON.parse(localStorage.getItem('currentUser'));
+      const activeUser = JSON.parse(localStorage.getItem('currentWlinkUser'));
       if (activeUser) showDashboard(activeUser);
     };
   </script>
