@@ -3,247 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Login & Registration</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(135deg, #1e3c72, #2a5298);
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .container {
-      background: #ffffff;
-      width: 100%;
-      max-width: 400px;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    }
-
-    .tabs {
-      display: flex;
-      margin-bottom: 20px;
-      border-bottom: 2px solid #eee;
-    }
-
-    .tab {
-      flex: 1;
-      text-align: center;
-      padding: 10px;
-      cursor: pointer;
-      font-weight: bold;
-      color: #666;
-      transition: 0.3s;
-    }
-
-    .tab.active {
-      color: #1e3c72;
-      border-bottom: 3px solid #1e3c72;
-    }
-
-    form {
-      display: none;
-      flex-direction: column;
-    }
-
-    form.active {
-      display: flex;
-    }
-
-    h2 {
-      margin-bottom: 15px;
-      color: #333;
-      text-align: center;
-      font-size: 22px;
-    }
-
-    input {
-      padding: 12px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 14px;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: #1e3c72;
-    }
-
-    button {
-      padding: 12px;
-      background: #1e3c72;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-
-    button:hover {
-      background: #2a5298;
-    }
-
-    .extra-links {
-      text-align: center;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-
-    .extra-links a {
-      color: #1e3c72;
-      text-decoration: none;
-    }
-
-    .extra-links a:hover {
-      text-decoration: underline;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <div class="tabs">
-      <div class="tab active" id="loginTab" onclick="showForm('login')">Login</div>
-      <div class="tab" id="registerTab" onclick="showForm('register')">Register</div>
-    </div>
-
-    <!-- Login Form -->
-    <form id="loginForm" class="active">
-      <h2>Welcome Back</h2>
-      <input type="email" id="loginEmail" placeholder="Email Address" required>
-      <input type="password" id="loginPassword" placeholder="Password" required>
-      <button type="submit">Sign In</button>
-      <div class="extra-links">
-        <a href="#" id="forgotPassword">Forgot Password?</a>
-      </div>
-    </form>
-
-    <!-- Registration Form -->
-    <form id="registerForm">
-      <h2>Create Account</h2>
-      <input type="text" id="regName" placeholder="Full Name" required>
-      <input type="text" id="regId" placeholder="Student Roll No. / Customer ID" required>
-      <input type="email" id="regEmail" placeholder="Email Address" required>
-      <input type="password" id="regPassword" placeholder="Create Password (min 6 chars)" required>
-      <input type="password" id="regConfirm" placeholder="Confirm Password" required>
-      <button type="submit">Register</button>
-    </form>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://gstatic.com";
-
-    // यहाँ आफ्नो Firebase Project Settings बाट कपी गरेको Config राख्नुहोस्
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_https://firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-    // Tab Switcher
-    window.showForm = function(type) {
-      const loginForm = document.getElementById('loginForm');
-      const registerForm = document.getElementById('registerForm');
-      const loginTab = document.getElementById('loginTab');
-      const registerTab = document.getElementById('registerTab');
-
-      if (type === 'login') {
-        loginForm.classList.add('active');
-        registerForm.classList.remove('active');
-        loginTab.classList.add('active');
-        registerTab.classList.remove('active');
-      } else {
-        registerForm.classList.add('active');
-        loginForm.classList.remove('active');
-        registerTab.classList.add('active');
-        loginTab.classList.remove('active');
-      }
-    };
-
-    // Registration
-    document.getElementById('registerForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('regEmail').value;
-      const password = document.getElementById('regPassword').value;
-      const confirm = document.getElementById('regConfirm').value;
-
-      if (password !== confirm) {
-        alert("Passwords do not match!");
-        return;
-      }
-
-      try {
-        await createUserWithEmailAndPassword(auth, email, password);
-        alert("Account created successfully! Please sign in.");
-        showForm('login');
-      } catch (error) {
-        alert("Error: " + error.message);
-      }
-    });
-
-    // Login
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value;
-      const password = document.getElementById('loginPassword').value;
-
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        alert("Welcome! Login successful.");
-      } catch (error) {
-        alert("Login failed: " + error.message);
-      }
-    });
-
-    // Forgot Password
-    document.getElementById('forgotPassword').addEventListener('click', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value;
-      if (!email) {
-        alert("Please enter your email address first.");
-        return;
-      }
-      try {
-        await sendPasswordResetEmail(auth, email);
-        alert("Password reset email sent!");
-      } catch (error) {
-        alert("Error: " + error.message);
-      }
-    });
-  </script><!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Login & Registration</title>
+  <title>College & Customer Portal</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body {
       background: linear-gradient(135deg, #1e3c72, #2a5298);
-      height: 100vh; display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px;
     }
-    .container {
-      background: #fff; width: 100%; max-width: 400px; padding: 30px;
-      border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    .box {
+      background: #fff; width: 100%; max-width: 550px; padding: 30px;
+      border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
     }
     .tabs { display: flex; margin-bottom: 20px; border-bottom: 2px solid #eee; }
     .tab {
@@ -253,9 +22,10 @@
     .tab.active { color: #1e3c72; border-bottom: 3px solid #1e3c72; }
     form { display: none; flex-direction: column; }
     form.active { display: flex; }
-    h2 { margin-bottom: 15px; color: #333; text-align: center; }
+    h2, h3 { margin-bottom: 12px; color: #1e3c72; text-align: center; }
+    h3 { text-align: left; font-size: 16px; margin-top: 18px; }
     input {
-      padding: 12px; margin-bottom: 15px; border: 1px solid #ccc;
+      padding: 12px; margin-bottom: 14px; border: 1px solid #ccc;
       border-radius: 6px; font-size: 14px;
     }
     button {
@@ -263,94 +33,174 @@
       border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;
     }
     button:hover { background: #2a5298; }
-    #dashboard { display: none; text-align: center; }
-    #dashboard p { margin: 15px 0; color: #333; }
+    .msg { text-align: center; margin-top: 10px; font-size: 14px; font-weight: bold; }
+    #dashboard { display: none; }
+    .info-card {
+      background: #f4f7fc; padding: 15px; border-radius: 8px;
+      border-left: 4px solid #1e3c72; line-height: 1.6; font-size: 14px;
+    }
+    .notice-box {
+      background: #fff8e6; padding: 12px; border-radius: 8px;
+      border-left: 4px solid #f0ad4e; font-size: 13px; color: #555;
+    }
+    table {
+      width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px;
+    }
+    th, td {
+      border: 1px solid #ddd; padding: 8px; text-align: left;
+    }
+    th { background: #1e3c72; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    .logout-btn { background: #d9534f; width: 100%; margin-top: 20px; }
+    .logout-btn:hover { background: #c9302c; }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <div id="authBox">
+  <div class="box">
+    <!-- Login & Register Section -->
+    <div id="authSection">
       <div class="tabs">
-        <div class="tab active" id="loginTab" onclick="showForm('login')">Login</div>
-        <div class="tab" id="registerTab" onclick="showForm('register')">Register</div>
+        <div class="tab active" id="loginTab" onclick="switchTab('login')">Login</div>
+        <div class="tab" id="registerTab" onclick="switchTab('register')">Register</div>
       </div>
 
       <!-- Login Form -->
-      <form id="loginForm" class="active">
-        <h2>Welcome Back</h2>
-        <input type="email" id="loginEmail" placeholder="Email Address" required>
-        <input type="password" id="loginPassword" placeholder="Password" required>
-        <button type="submit">Sign In</button>
+      <form id="loginForm" class="active" onsubmit="loginUser(event)">
+        <h2>Portal Login</h2>
+        <input type="text" id="loginId" placeholder="Student / Customer ID वा Email" required>
+        <input type="password" id="loginPass" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <div class="msg" id="loginMsg"></div>
       </form>
 
       <!-- Register Form -->
-      <form id="registerForm">
-        <h2>Create Account</h2>
-        <input type="text" id="regName" placeholder="Full Name" required>
+      <form id="registerForm" onsubmit="registerUser(event)">
+        <h2>नयाँ खाता (Register)</h2>
+        <input type="text" id="regName" placeholder="पूरा नाम (Full Name)" required>
         <input type="text" id="regId" placeholder="Student Roll No. / Customer ID" required>
         <input type="email" id="regEmail" placeholder="Email Address" required>
-        <input type="password" id="regPassword" placeholder="Create Password" required>
+        <input type="password" id="regPass" placeholder="Password बनाउनुहोस्" required>
         <button type="submit">Register</button>
+        <div class="msg" id="regMsg"></div>
       </form>
     </div>
 
-    <!-- Login पछि देखिने Dashboard -->
+    <!-- Login पछि खुल्ने Dashboard -->
     <div id="dashboard">
-      <h2 id="welcomeText">Welcome!</h2>
-      <p id="userDetails"></p>
-      <button onclick="logout()">Logout</button>
+      <h2>Portal Dashboard</h2>
+      
+      <!-- आफ्नो प्रोफाइल -->
+      <div class="info-card" id="profileInfo"></div>
+
+      <!-- Notice Board -->
+      <h3>📢 सूचना पाटी (Notice Board)</h3>
+      <div class="notice-box">
+        • पोर्टलमा स्वागत छ! आफ्नो ID र विवरण सुरक्षित राख्नुहोला।<br>
+        • नयाँ शुल्क तथा परीक्षा तालिका छिट्टै अपडेट हुनेछ।
+      </div>
+
+      <!-- सब दर्ता भएका युजरको टेबल -->
+      <h3>📋 दर्ता भएका सदस्यहरू (Registered List)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>नाम (Name)</th>
+            <th>ID / Roll No</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody id="userTableBody"></tbody>
+      </table>
+
+      <button class="logout-btn" onclick="logoutUser()">Logout</button>
     </div>
   </div>
 
   <script>
-    function showForm(type) {
-      document.getElementById('loginForm').classList.toggle('active', type === 'login');
-      document.getElementById('registerForm').classList.toggle('active', type === 'register');
-      document.getElementById('loginTab').classList.toggle('active', type === 'login');
-      document.getElementById('registerTab').classList.toggle('active', type === 'register');
+    function switchTab(tab) {
+      document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+      document.getElementById('registerForm').classList.toggle('active', tab === 'register');
+      document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+      document.getElementById('registerTab').classList.toggle('active', tab === 'register');
     }
 
-    // Register Account
-    document.getElementById('registerForm').addEventListener('submit', function(e) {
+    function registerUser(e) {
       e.preventDefault();
-      const user = {
-        name: document.getElementById('regName').value,
-        id: document.getElementById('regId').value,
-        email: document.getElementById('regEmail').value,
-        password: document.getElementById('regPassword').value
-      };
-      localStorage.setItem(user.email, JSON.stringify(user));
-      alert("Account बन्यो! अब Login गर्नुहोस्।");
-      showForm('login');
-    });
+      const name = document.getElementById('regName').value.trim();
+      const id = document.getElementById('regId').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
 
-    // Login Account
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const email = document.getElementById('loginEmail').value;
-      const password = document.getElementById('loginPassword').value;
-      const savedUser = JSON.parse(localStorage.getItem(email));
+      let users = JSON.parse(localStorage.getItem('portalUsers')) || [];
 
-      if (savedUser && savedUser.password === password) {
-        document.getElementById('authBox').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-        document.getElementById('welcomeText').innerText = "स्वागत छ, " + savedUser.name + "!";
-        document.getElementById('userDetails').innerText = "ID: " + savedUser.id + " | Email: " + savedUser.email;
-      } else {
-        alert("Email वा Password मिलेन! पहिले Register गर्नुहोस्।");
+      if (users.some(u => u.email === email || u.id === id)) {
+        document.getElementById('regMsg').style.color = "red";
+        document.getElementById('regMsg').innerText = "यो Email वा ID पहिले नै दर्ता छ!";
+        return;
       }
-    });
 
-    function logout() {
-      document.getElementById('dashboard').style.display = 'none';
-      document.getElementById('authBox').style.display = 'block';
+      users.push({ name, id, email, pass });
+      localStorage.setItem('portalUsers', JSON.stringify(users));
+
+      document.getElementById('regMsg').style.color = "green";
+      document.getElementById('regMsg').innerText = "दर्ता सफल भयो! अब Login गर्नुहोस्।";
+      document.getElementById('registerForm').reset();
+      setTimeout(() => switchTab('login'), 1200);
     }
+
+    function loginUser(e) {
+      e.preventDefault();
+      const loginInput = document.getElementById('loginId').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+
+      let users = JSON.parse(localStorage.getItem('portalUsers')) || [];
+      const user = users.find(u => (u.email === loginInput || u.id.toLowerCase() === loginInput) && u.pass === pass);
+
+      if (user) {
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        showDashboard(user);
+      } else {
+        document.getElementById('loginMsg').style.color = "red";
+        document.getElementById('loginMsg').innerText = "ID/Email वा Password मिलेन!";
+      }
+    }
+
+    function showDashboard(user) {
+      document.getElementById('authSection').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      
+      document.getElementById('profileInfo').innerHTML = `
+        <strong>स्वागत छ:</strong> ${user.name}<br>
+        <strong>ID / Roll No:</strong> ${user.id}<br>
+        <strong>Email:</strong> ${user.email}
+      `;
+
+      // सब दर्ता भएका युजरको लिस्ट टेबलमा देखाउने
+      let users = JSON.parse(localStorage.getItem('portalUsers')) || [];
+      const tbody = document.getElementById('userTableBody');
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td>${u.name}</td>
+          <td>${u.id}</td>
+          <td>${u.email}</td>
+        </tr>
+      `).join('');
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('currentUser');
+      document.getElementById('dashboard').style.display = 'active';
+      document.getElementById('authSection').style.display = 'block';
+      document.getElementById('loginForm').reset();
+      document.getElementById('loginMsg').innerText = "";
+    }
+
+    window.onload = function() {
+      const activeUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (activeUser) showDashboard(activeUser);
+    };
   </script>
-
-</body>
-</html>
-
 
 </body>
 </html>
