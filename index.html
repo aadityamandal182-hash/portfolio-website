@@ -5,352 +5,341 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Fire Top-Up Management</title>
-
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:Arial,sans-serif;
- background:#101827;color:#fff;
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#101827;color:white}
+.login{max-width:380px;margin:100px auto;background:#1e293b;
+padding:30px;border-radius:15px;text-align:center}
+h1,h2{color:#fbbf24}
+input,select,button{
+width:100%;padding:12px;margin:8px 0;
+border:0;border-radius:7px;font-size:15px
 }
-.login{
- max-width:380px;margin:100px auto;
- padding:30px;background:#1e293b;
- border-radius:15px;text-align:center;
-}
-h1{color:#22c55e;margin-bottom:15px}
-input,button,select{
- width:100%;padding:12px;margin:8px 0;
- border:0;border-radius:7px;
-}
-button{background:#16a34a;color:white;
- cursor:pointer;font-weight:bold}
-button:hover{background:#15803d}
-#app{display:none}
-.sidebar{
- position:fixed;width:230px;height:100vh;
- background:#1e293b;padding:20px;
-}
-.sidebar h2{color:#22c55e;margin-bottom:25px}
-.sidebar button{
- background:#334155;text-align:left;
- margin:5px 0;
-}
+button{background:#f59e0b;color:#111827;font-weight:bold;cursor:pointer}
+.sidebar{width:230px;background:#1e293b;position:fixed;
+height:100vh;padding:20px;overflow:auto}
+.sidebar button{background:#334155;color:white;text-align:left}
 .main{margin-left:250px;padding:25px}
-.cards{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:15px;margin:20px 0;
-}
-.card{
- background:#1e293b;padding:20px;
- border-radius:10px;
-}
-.card h3{color:#22c55e;margin-bottom:10px}
-.section{
- background:#1e293b;padding:20px;
- border-radius:10px;margin-top:20px;
-}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-td,th{padding:12px;border-bottom:1px solid #475569;text-align:left}
+.card{background:#1e293b;padding:20px;border-radius:12px;
+margin:10px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+table{width:100%;border-collapse:collapse;background:#1e293b}
+th,td{padding:12px;border-bottom:1px solid #475569;text-align:left}
 .hidden{display:none}
-.logout{background:#dc2626}
 @media(max-width:700px){
- .sidebar{position:relative;width:100%;height:auto}
- .main{margin:0;padding:12px}
- .cards{grid-template-columns:1fr}
+.sidebar{width:100%;height:auto;position:relative}
+.main{margin-left:0}
+.cards{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <!-- ADMIN LOGIN -->
-<div class="login" id="login">
+<div id="login" class="login">
 <h1>🔥 FREE FIRE</h1>
 <h2>ADMIN LOGIN</h2>
-<p>Management & Accounting System</p>
-
+<p>Top-Up Management System</p>
 <input id="username" placeholder="Admin Username">
 <input id="password" type="password" placeholder="Password">
-
-<button onclick="loginAdmin()">ADMIN LOGIN</button>
-<p id="error" style="color:#f87171"></p>
+<button onclick="loginAdmin()">LOGIN</button>
+<p id="error"></p>
 </div>
 
-<!-- MAIN APPLICATION -->
-<div id="app">
+<!-- ADMIN DASHBOARD -->
+<div id="dashboard" class="hidden">
 
 <div class="sidebar">
-<h2>🔥 FF ADMIN</h2>
-
-<button onclick="show('dashboard')">Dashboard</button>
-<button onclick="show('topup')">Diamond Top-Up</button>
+<h2>🔥 FF TOPUP</h2>
+<button onclick="show('home')">Dashboard</button>
+<button onclick="show('orders')">Top-Up Orders</button>
 <button onclick="show('customers')">Customers</button>
-<button onclick="show('sales')">Daily Sales</button>
-<button onclick="show('expenses')">Expenses</button>
-<button onclick="show('profit')">Profit & Loss</button>
-<button onclick="show('cashbook')">Cashbook</button>
-<button onclick="show('transactions')">Transactions</button>
-<button onclick="show('due')">Due Payments</button>
+<button onclick="show('prices')">Diamond Prices</button>
+<button onclick="show('membership')">Membership</button>
+<button onclick="show('payments')">Payment Accounts</button>
+<button onclick="show('accounting')">Accounting</button>
 <button onclick="show('reports')">Reports</button>
 <button onclick="show('settings')">Admin Settings</button>
-<button class="logout" onclick="logout()">Logout</button>
+<button onclick="logout()">Logout</button>
 </div>
 
 <div class="main">
 
-<!-- DASHBOARD -->
-<div id="dashboard" class="page">
+<!-- HOME -->
+<section id="home">
 <h1>Admin Dashboard</h1>
-<p>Free Fire Top-Up Business Overview</p>
-
 <div class="cards">
-<div class="card"><h3>Total Sales</h3><h2 id="totalSales">Rs. 0</h2></div>
-<div class="card"><h3>Total Expenses</h3><h2 id="totalExpenses">Rs. 0</h2></div>
-<div class="card"><h3>Net Profit</h3><h2 id="netProfit">Rs. 0</h2></div>
+<div class="card">Total Sales<h2 id="sales">Rs. 0</h2></div>
+<div class="card">Total Orders<h2 id="totalOrders">0</h2></div>
+<div class="card">Customers<h2 id="totalCustomers">0</h2></div>
 </div>
+<div class="card">
+<h2>Welcome Admin</h2>
+Manage your Free Fire top-up business.
+</div>
+</section>
 
-<div class="section">
-<h2>Recent Transactions</h2>
-<div id="recent"></div>
+<!-- ORDERS -->
+<section id="orders" class="hidden">
+<h1>Top-Up Orders</h1>
+<div class="card">
+<input id="orderName" placeholder="Customer Name">
+<input id="gameID" placeholder="Free Fire Player UID">
+<select id="orderProduct">
+<option>25 Diamonds</option>
+<option>50 Diamonds</option>
+<option>115 Diamonds</option>
+<option>240 Diamonds</option>
+<option>355 Diamonds</option>
+<option>480 Diamonds</option>
+<option>610 Diamonds</option>
+<option>850 Diamonds</option>
+<option>Weekly Lite</option>
+<option>Weekly Membership</option>
+<option>Monthly Membership</option>
+</select>
+<input id="orderAmount" type="number" placeholder="Amount Rs.">
+<button onclick="addOrder()">Add Order</button>
 </div>
-</div>
-
-<!-- TOPUP -->
-<div id="topup" class="page hidden">
-<h1>Diamond Top-Up</h1>
-<div class="section">
-<input id="player" placeholder="Player Name">
-<input id="uid" placeholder="Free Fire UID">
-<input id="diamonds" type="number" placeholder="Diamond Quantity">
-<input id="price" type="number" placeholder="Selling Price (Rs.)">
-<button onclick="addSale()">Save Top-Up Sale</button>
-</div>
-</div>
+<table>
+<thead><tr><th>Customer</th><th>UID</th>
+<th>Product</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody id="orderList"></tbody>
+</table>
+</section>
 
 <!-- CUSTOMERS -->
-<div id="customers" class="page hidden">
+<section id="customers" class="hidden">
 <h1>Customer Management</h1>
-<div class="section">
+<div class="card">
 <input id="customerName" placeholder="Customer Name">
 <input id="customerPhone" placeholder="Phone Number">
 <button onclick="addCustomer()">Add Customer</button>
-<div id="customerList"></div>
 </div>
-</div>
+<table><tbody id="customerList"></tbody></table>
+</section>
 
-<!-- SALES -->
-<div id="sales" class="page hidden">
-<h1>Daily Sales</h1>
-<div class="section">
-<div id="salesList"></div>
+<!-- PRICES -->
+<section id="prices" class="hidden">
+<h1>Diamond Price Management</h1>
+<div class="card">
+<input id="diamondName" placeholder="Product Name">
+<input id="diamondPrice" type="number" placeholder="Price Rs.">
+<button onclick="addPrice()">Save Price</button>
 </div>
-</div>
+<table><tbody id="priceList"></tbody></table>
+</section>
 
-<!-- EXPENSES -->
-<div id="expenses" class="page hidden">
-<h1>Daily Expenses</h1>
-<div class="section">
-<input id="expenseName" placeholder="Expense Details">
-<input id="expenseAmount" type="number" placeholder="Amount Rs.">
+<!-- MEMBERSHIP -->
+<section id="membership" class="hidden">
+<h1>Membership Management</h1>
+<div class="card">
+<h3>Available Products</h3>
+<p>Weekly Lite</p>
+<p>Weekly Membership</p>
+<p>Monthly Membership</p>
+<p>Diamond Packages</p>
+<p>Admin can configure prices in Diamond Price Management.</p>
+</div>
+</section>
+
+<!-- PAYMENTS -->
+<section id="payments" class="hidden">
+<h1>Payment Account Settings</h1>
+<div class="card">
+<input id="bankName" placeholder="Bank Name">
+<input id="accountName" placeholder="Account Holder Name">
+<input id="accountNumber" placeholder="Account Number">
+<input id="walletName" placeholder="eSewa / Khalti">
+<input id="walletNumber" placeholder="Wallet Number">
+<button onclick="savePayment()">Update Payment Details</button>
+<p id="paymentMessage"></p>
+</div>
+</section>
+
+<!-- ACCOUNTING -->
+<section id="accounting" class="hidden">
+<h1>Accounting Management</h1>
+<div class="card">
+<input id="expense" type="number" placeholder="Expense Amount Rs.">
+<input id="expenseNote" placeholder="Expense Details">
 <button onclick="addExpense()">Save Expense</button>
-<div id="expenseList"></div>
+<h3>Total Expenses: Rs. <span id="expenseTotal">0</span></h3>
+<h3>Estimated Profit: Rs. <span id="profit">0</span></h3>
 </div>
-</div>
-
-<!-- PROFIT -->
-<div id="profit" class="page hidden">
-<h1>Profit & Loss</h1>
-<div class="section">
-<h3 id="profitText"></h3>
-</div>
-</div>
-
-<!-- CASHBOOK -->
-<div id="cashbook" class="page hidden">
-<h1>Cashbook</h1>
-<div class="section">
-<div id="cashbookList"></div>
-</div>
-</div>
-
-<!-- TRANSACTIONS -->
-<div id="transactions" class="page hidden">
-<h1>Transaction History</h1>
-<div class="section">
-<div id="transactionList"></div>
-</div>
-</div>
-
-<!-- DUE -->
-<div id="due" class="page hidden">
-<h1>Due Payments</h1>
-<div class="section">
-<input id="dueName" placeholder="Customer Name">
-<input id="dueAmount" type="number" placeholder="Due Amount">
-<button onclick="addDue()">Add Due</button>
-<div id="dueList"></div>
-</div>
-</div>
+</section>
 
 <!-- REPORTS -->
-<div id="reports" class="page hidden">
+<section id="reports" class="hidden">
 <h1>Business Reports</h1>
-<div class="section">
-<button onclick="exportCSV()">Download Excel-Compatible CSV</button>
-<button onclick="window.print()">Print Report</button>
+<div class="card">
+<h3>Total Sales: Rs. <span id="reportSales">0</span></h3>
+<h3>Total Expenses: Rs. <span id="reportExpenses">0</span></h3>
+<h3>Estimated Profit: Rs. <span id="reportProfit">0</span></h3>
+<button onclick="window.print()">Print Report / Save PDF</button>
 </div>
-</div>
+</section>
 
 <!-- SETTINGS -->
-<div id="settings" class="page hidden">
+<section id="settings" class="hidden">
 <h1>Admin Settings</h1>
-<div class="section">
-<input id="newPassword" type="password" placeholder="New Admin Password">
-<button onclick="changePassword()">Change Password</button>
+<div class="card">
+<input id="newUsername" placeholder="New Admin Username">
+<input id="newPassword" type="password" placeholder="New Password">
+<button onclick="changeAdmin()">Update Admin Login</button>
+<p id="settingMessage"></p>
 </div>
-</div>
+</section>
 
 </div>
 </div>
 
 <script>
-const getData = key => JSON.parse(localStorage.getItem(key)||"[]");
-const saveData = (key,data) => localStorage.setItem(key,JSON.stringify(data));
-
-let sales=getData("sales");
-let expenses=getData("expenses");
-let customers=getData("customers");
-let dues=getData("dues");
-
-if(!localStorage.getItem("adminPassword")){
- localStorage.setItem("adminPassword","admin123");
-}
+let adminUser = "admin";
+let adminPass = "CHANGE_ME";
+let orders = [];
+let customers = [];
+let prices = [];
+let expenses = 0;
+let payments = {};
 
 function loginAdmin(){
- let u=document.getElementById("username").value;
- let p=document.getElementById("password").value;
-
- if(u==="admin" && p===localStorage.getItem("adminPassword")){
-  document.getElementById("login").style.display="none";
-  document.getElementById("app").style.display="block";
-  refresh();
- }else{
-  document.getElementById("error").innerText="Invalid username or password!";
- }
+if(username.value === adminUser &&
+password.value === adminPass){
+login.classList.add("hidden");
+dashboard.classList.remove("hidden");
+update();
+}else{
+error.textContent="Invalid username or password";
+}
 }
 
 function logout(){
- document.getElementById("app").style.display="none";
- document.getElementById("login").style.display="block";
- document.getElementById("password").value="";
+dashboard.classList.add("hidden");
+login.classList.remove("hidden");
+password.value="";
 }
 
-function show(page){
- document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
- refresh();
+function show(id){
+document.querySelectorAll(".main section")
+.forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+update();
 }
 
-function addSale(){
- let player=document.getElementById("player").value;
- let uid=document.getElementById("uid").value;
- let diamonds=Number(document.getElementById("diamonds").value);
- let price=Number(document.getElementById("price").value);
+function addOrder(){
+let name=orderName.value.trim();
+let uid=gameID.value.trim();
+let product=orderProduct.value;
+let amount=Number(orderAmount.value);
 
- if(!player||!uid||diamonds<=0||price<=0){
-  alert("Please enter valid sale details");
-  return;
- }
+if(!name||!uid||amount<=0){
+alert("Enter valid order details");
+return;
+}
 
- sales.push({player,uid,diamonds,price,date:new Date().toLocaleString()});
- saveData("sales",sales);
- document.getElementById("player").value="";
- document.getElementById("uid").value="";
- document.getElementById("diamonds").value="";
- document.getElementById("price").value="";
- refresh();
- alert("Sale saved!");
+orders.push({name,uid,product,amount,status:"Pending"});
+orderName.value="";
+gameID.value="";
+orderAmount.value="";
+update();
 }
 
 function addCustomer(){
- let name=document.getElementById("customerName").value;
- let phone=document.getElementById("customerPhone").value;
- if(!name||!phone)return alert("Enter customer details");
- customers.push({name,phone});
- saveData("customers",customers);
- refresh();
+let name=customerName.value.trim();
+let phone=customerPhone.value.trim();
+if(!name||!phone)return alert("Enter customer details");
+customers.push({name,phone});
+customerName.value="";
+customerPhone.value="";
+update();
+}
+
+function addPrice(){
+let name=diamondName.value.trim();
+let price=Number(diamondPrice.value);
+if(!name||price<=0)return alert("Enter valid price");
+prices.push({name,price});
+diamondName.value="";
+diamondPrice.value="";
+update();
+}
+
+function savePayment(){
+payments={
+bank:bankName.value,
+account:accountName.value,
+number:accountNumber.value,
+wallet:walletName.value,
+walletNumber:walletNumber.value
+};
+paymentMessage.textContent="Payment details updated in this demo.";
 }
 
 function addExpense(){
- let name=document.getElementById("expenseName").value;
- let amount=Number(document.getElementById("expenseAmount").value);
- if(!name||amount<=0)return alert("Enter valid expense");
- expenses.push({name,amount,date:new Date().toLocaleString()});
- saveData("expenses",expenses);
- refresh();
+let amount=Number(expense.value);
+if(amount<=0)return alert("Enter valid expense");
+expenses+=amount;
+expense.value="";
+expenseNote.value="";
+update();
 }
 
-function addDue(){
- let name=document.getElementById("dueName").value;
- let amount=Number(document.getElementById("dueAmount").value);
- if(!name||amount<=0)return alert("Enter valid due");
- dues.push({name,amount});
- saveData("dues",dues);
- refresh();
+function changeAdmin(){
+let u=newUsername.value.trim();
+let p=newPassword.value;
+if(!u||p.length<8){
+return alert("Enter username and password of at least 8 characters");
+}
+adminUser=u;
+adminPass=p;
+settingMessage.textContent="Admin login updated for this session.";
+newUsername.value="";
+newPassword.value="";
 }
 
-function changePassword(){
- let p=document.getElementById("newPassword").value;
- if(p.length<8)return alert("Password must have at least 8 characters");
- localStorage.setItem("adminPassword",p);
- alert("Password changed");
- document.getElementById("newPassword").value="";
+function update(){
+let total=orders.reduce((s,o)=>s+o.amount,0);
+sales.textContent="Rs. "+total;
+totalOrders.textContent=orders.length;
+totalCustomers.textContent=customers.length;
+
+orderList.innerHTML=orders.map((o,i)=>`
+<tr>
+<td>${safe(o.name)}</td>
+<td>${safe(o.uid)}</td>
+<td>${safe(o.product)}</td>
+<td>Rs. ${o.amount}</td>
+<td>
+<select onchange="orders[${i}].status=this.value;update()">
+<option ${o.status==="Pending"?"selected":""}>Pending</option>
+<option ${o.status==="Paid"?"selected":""}>Paid</option>
+<option ${o.status==="Completed"?"selected":""}>Completed</option>
+</select>
+</td>
+</tr>`).join("");
+
+customerList.innerHTML=customers.map(c=>
+`<tr><td>${safe(c.name)}</td><td>${safe(c.phone)}</td></tr>`
+).join("");
+
+priceList.innerHTML=prices.map(p=>
+`<tr><td>${safe(p.name)}</td><td>Rs. ${p.price}</td></tr>`
+).join("");
+
+expenseTotal.textContent=expenses;
+profit.textContent=total-expenses;
+reportSales.textContent=total;
+reportExpenses.textContent=expenses;
+reportProfit.textContent=total-expenses;
 }
 
-function total(arr,key){
- return arr.reduce((sum,item)=>sum+Number(item[key]||0),0);
+function safe(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+})[c]);
 }
-
-function table(data,fields){
- if(!data.length)return "<p>No records found.</p>";
- return "<table><tr>"+fields.map(f=>"<th>"+f+"</th>").join("")+"</tr>"+
- data.map(item=>"<tr>"+fields.map(f=>"<td>"+String(item[f.toLowerCase()]??"")+"</td>").join("")+"</tr>").join("")+"</table>";
-}
-
-function refresh(){
- sales=getData("sales");
- expenses=getData("expenses");
- customers=getData("customers");
- dues=getData("dues");
-
- let s=total(sales,"price");
- let e=total(expenses,"amount");
-
- document.getElementById("totalSales").innerText="Rs. "+s;
- document.getElementById("totalExpenses").innerText="Rs. "+e;
- document.getElementById("netProfit").innerText="Rs. "+(s-e);
- document.getElementById("profitText").innerText="Sales: Rs. "+s+" | Expenses: Rs. "+e+" | Net: Rs. "+(s-e);
-
- document.getElementById("recent").innerHTML=table(sales.slice(-10).reverse(),["player","uid","diamonds","price","date"]);
- document.getElementById("salesList").innerHTML=table(sales,["player","uid","diamonds","price","date"]);
- document.getElementById("expenseList").innerHTML=table(expenses,["name","amount","date"]);
- document.getElementById("customerList").innerHTML=table(customers,["name","phone"]);
- document.getElementById("dueList").innerHTML=table(dues,["name","amount"]);
- document.getElementById("transactionList").innerHTML=table(sales,["player","uid","diamonds","price","date"]);
- document.getElementById("cashbookList").innerHTML=
- "<h3>Income: Rs. "+s+"</h3><h3>Expenses: Rs. "+e+"</h3><h3>Balance: Rs. "+(s-e)+"</h3>";
-}
-
-function exportCSV(){
- let rows=[["Player","UID","Diamonds","Price","Date"],...sales.map(x=>[x.player,x.uid,x.diamonds,x.price,x.date])];
- let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
- let a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
- a.download="freefire-sales.csv";
- a.click();
- URL.revokeObjectURL(a.href);
-}
-
 </script>
 </body>
 </html>
