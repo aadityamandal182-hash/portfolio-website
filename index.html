@@ -4,274 +4,352 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Fire TopUp Administration</title>
+<title>Free Fire Top-Up Management</title>
 
 <style>
-*{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
-body{background:#0b1020;color:white}
-header{background:#17152b;padding:22px;text-align:center;border-bottom:3px solid #ffcc00}
-header h1{color:#ffcc00}
-header p{margin-top:8px}
-button{padding:12px 18px;background:#ffcc00;border:0;border-radius:6px;font-weight:bold;cursor:pointer;margin:5px}
-button:hover{background:#ffaa00}
-input,select{width:100%;padding:13px;margin:8px 0;background:#10152a;color:white;border:1px solid #555;border-radius:6px}
-.login{max-width:420px;margin:60px auto;padding:30px;background:#19172d;border:2px solid #a020f0;border-radius:15px;box-shadow:0 0 20px #a020f055}
-.login h2{text-align:center;color:#ffcc00;margin-bottom:20px}
-.login button{width:100%}
-.container{max-width:1100px;margin:auto;padding:20px}
-.hidden{display:none!important}
-.menu{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-.menu button{flex:1;min-width:130px}
-.panel{background:#19172d;padding:22px;border-radius:10px;margin-bottom:20px}
-.panel h2,.panel h3{color:#ffcc00;margin-bottom:15px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card{background:#25223c;padding:20px;border-radius:10px;text-align:center}
-.card h3{color:#ffcc00;margin-bottom:12px}
-.price{color:#00e6a0;font-size:22px;font-weight:bold}
-.item{background:#25223c;padding:15px;margin:10px 0;border-radius:8px;overflow-wrap:anywhere}
-.red{background:#e44;color:white}
-.green{background:#00cc88}
-footer{text-align:center;background:#17152b;padding:25px;line-height:2}
-@media(max-width:600px){.container{padding:10px}.login{margin:30px 12px}}
-@media print{
-body{background:white;color:black}
-header,.menu,#loginPage,#orderPanel,footer,.no-print{display:none!important}
-#dashboard{display:block!important}
-.panel{background:white;color:black;border:1px solid #ccc}
-.card{background:white;color:black;border:1px solid #aaa}
-.card h3,.price,.panel h2,.panel h3{color:black}
-button{display:none!important}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#101827;color:#fff;
+}
+.login{
+ max-width:380px;margin:100px auto;
+ padding:30px;background:#1e293b;
+ border-radius:15px;text-align:center;
+}
+h1{color:#22c55e;margin-bottom:15px}
+input,button,select{
+ width:100%;padding:12px;margin:8px 0;
+ border:0;border-radius:7px;
+}
+button{background:#16a34a;color:white;
+ cursor:pointer;font-weight:bold}
+button:hover{background:#15803d}
+#app{display:none}
+.sidebar{
+ position:fixed;width:230px;height:100vh;
+ background:#1e293b;padding:20px;
+}
+.sidebar h2{color:#22c55e;margin-bottom:25px}
+.sidebar button{
+ background:#334155;text-align:left;
+ margin:5px 0;
+}
+.main{margin-left:250px;padding:25px}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin:20px 0;
+}
+.card{
+ background:#1e293b;padding:20px;
+ border-radius:10px;
+}
+.card h3{color:#22c55e;margin-bottom:10px}
+.section{
+ background:#1e293b;padding:20px;
+ border-radius:10px;margin-top:20px;
+}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{padding:12px;border-bottom:1px solid #475569;text-align:left}
+.hidden{display:none}
+.logout{background:#dc2626}
+@media(max-width:700px){
+ .sidebar{position:relative;width:100%;height:auto}
+ .main{margin:0;padding:12px}
+ .cards{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>🔥 FREE FIRE TOP-UP NEPAL</h1>
-<p>ADMINISTRATION LOGIN & CONTROL PANEL</p>
-</header>
+<!-- ADMIN LOGIN -->
+<div class="login" id="login">
+<h1>🔥 FREE FIRE</h1>
+<h2>ADMIN LOGIN</h2>
+<p>Management & Accounting System</p>
 
-<!-- LOGIN FIRST -->
+<input id="username" placeholder="Admin Username">
+<input id="password" type="password" placeholder="Password">
 
-<div id="loginPage">
-<div class="login">
-<h2>👑 ADMIN LOGIN</h2>
-<input id="username" placeholder="Administrator Username">
-<input id="password" type="password" placeholder="Administrator Password">
-<button onclick="login()">LOGIN</button>
-<p id="error" style="color:red;text-align:center;margin-top:12px"></p>
+<button onclick="loginAdmin()">ADMIN LOGIN</button>
+<p id="error" style="color:#f87171"></p>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="app">
+
+<div class="sidebar">
+<h2>🔥 FF ADMIN</h2>
+
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('topup')">Diamond Top-Up</button>
+<button onclick="show('customers')">Customers</button>
+<button onclick="show('sales')">Daily Sales</button>
+<button onclick="show('expenses')">Expenses</button>
+<button onclick="show('profit')">Profit & Loss</button>
+<button onclick="show('cashbook')">Cashbook</button>
+<button onclick="show('transactions')">Transactions</button>
+<button onclick="show('due')">Due Payments</button>
+<button onclick="show('reports')">Reports</button>
+<button onclick="show('settings')">Admin Settings</button>
+<button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+<h1>Admin Dashboard</h1>
+<p>Free Fire Top-Up Business Overview</p>
+
+<div class="cards">
+<div class="card"><h3>Total Sales</h3><h2 id="totalSales">Rs. 0</h2></div>
+<div class="card"><h3>Total Expenses</h3><h2 id="totalExpenses">Rs. 0</h2></div>
+<div class="card"><h3>Net Profit</h3><h2 id="netProfit">Rs. 0</h2></div>
+</div>
+
+<div class="section">
+<h2>Recent Transactions</h2>
+<div id="recent"></div>
 </div>
 </div>
 
-<!-- DASHBOARD HIDDEN UNTIL LOGIN -->
-
-<div id="dashboard" class="container hidden">
-
-<h2 style="color:#ffcc00">ADMIN DASHBOARD</h2>
-
-<div class="menu">
-<button onclick="showCategory('Diamonds')">💎 Diamonds</button>
-<button onclick="showCategory('Weekly Membership')">📅 Weekly Membership</button>
-<button onclick="showCategory('Monthly Membership')">📆 Monthly Membership</button>
-<button onclick="showCategory('Weekly Lite')">⚡ Weekly Lite</button>
-<button onclick="showCategory('PUBG UC')">🎮 PUBG UC</button>
+<!-- TOPUP -->
+<div id="topup" class="page hidden">
+<h1>Diamond Top-Up</h1>
+<div class="section">
+<input id="player" placeholder="Player Name">
+<input id="uid" placeholder="Free Fire UID">
+<input id="diamonds" type="number" placeholder="Diamond Quantity">
+<input id="price" type="number" placeholder="Selling Price (Rs.)">
+<button onclick="addSale()">Save Top-Up Sale</button>
+</div>
 </div>
 
-<div class="panel">
-<h3>Product List</h3>
-<div id="productDisplay" class="products"></div>
+<!-- CUSTOMERS -->
+<div id="customers" class="page hidden">
+<h1>Customer Management</h1>
+<div class="section">
+<input id="customerName" placeholder="Customer Name">
+<input id="customerPhone" placeholder="Phone Number">
+<button onclick="addCustomer()">Add Customer</button>
+<div id="customerList"></div>
+</div>
 </div>
 
-<div class="panel">
-<h3>Add / Edit Package</h3>
-<input id="pname" placeholder="Package Name">
-<select id="category">
-<option>Diamonds</option>
-<option>Weekly Membership</option>
-<option>Monthly Membership</option>
-<option>Weekly Lite</option>
-<option>PUBG UC</option>
-</select>
-<input id="price" type="number" placeholder="Price NPR">
-<button onclick="saveProduct()">Save Product</button>
-<button onclick="cancelEdit()">Cancel</button>
+<!-- SALES -->
+<div id="sales" class="page hidden">
+<h1>Daily Sales</h1>
+<div class="section">
+<div id="salesList"></div>
+</div>
 </div>
 
-<div class="panel">
-<h3>Customer Orders</h3>
-<div id="orders"></div>
+<!-- EXPENSES -->
+<div id="expenses" class="page hidden">
+<h1>Daily Expenses</h1>
+<div class="section">
+<input id="expenseName" placeholder="Expense Details">
+<input id="expenseAmount" type="number" placeholder="Amount Rs.">
+<button onclick="addExpense()">Save Expense</button>
+<div id="expenseList"></div>
+</div>
 </div>
 
-<div class="panel">
-<h3>Customer Price List</h3>
-<button onclick="window.print()">🖨 PRINT PRICE LIST</button>
-<button onclick="openWhatsApp()">WhatsApp Support</button>
+<!-- PROFIT -->
+<div id="profit" class="page hidden">
+<h1>Profit & Loss</h1>
+<div class="section">
+<h3 id="profitText"></h3>
+</div>
 </div>
 
-<button class="red" onclick="logout()">LOGOUT</button>
-
+<!-- CASHBOOK -->
+<div id="cashbook" class="page hidden">
+<h1>Cashbook</h1>
+<div class="section">
+<div id="cashbookList"></div>
+</div>
 </div>
 
-<footer>
-<h3>Gaming TopUp Nepal</h3>
-<p>Free Fire Diamonds & Membership | PUBG UC</p>
-<p>WhatsApp Support: 9708548678</p>
-<p>© 2026 All Rights Reserved</p>
-</footer>
+<!-- TRANSACTIONS -->
+<div id="transactions" class="page hidden">
+<h1>Transaction History</h1>
+<div class="section">
+<div id="transactionList"></div>
+</div>
+</div>
+
+<!-- DUE -->
+<div id="due" class="page hidden">
+<h1>Due Payments</h1>
+<div class="section">
+<input id="dueName" placeholder="Customer Name">
+<input id="dueAmount" type="number" placeholder="Due Amount">
+<button onclick="addDue()">Add Due</button>
+<div id="dueList"></div>
+</div>
+</div>
+
+<!-- REPORTS -->
+<div id="reports" class="page hidden">
+<h1>Business Reports</h1>
+<div class="section">
+<button onclick="exportCSV()">Download Excel-Compatible CSV</button>
+<button onclick="window.print()">Print Report</button>
+</div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="page hidden">
+<h1>Admin Settings</h1>
+<div class="section">
+<input id="newPassword" type="password" placeholder="New Admin Password">
+<button onclick="changePassword()">Change Password</button>
+</div>
+</div>
+
+</div>
+</div>
 
 <script>
+const getData = key => JSON.parse(localStorage.getItem(key)||"[]");
+const saveData = (key,data) => localStorage.setItem(key,JSON.stringify(data));
 
-// DEMO ADMIN LOGIN
-// Username: admin
-// Password: 1234
+let sales=getData("sales");
+let expenses=getData("expenses");
+let customers=getData("customers");
+let dues=getData("dues");
 
-let products=JSON.parse(localStorage.getItem("ff_products"))||[
-{id:1,name:"100 Diamonds",category:"Diamonds",price:100},
-{id:2,name:"310 Diamonds",category:"Diamonds",price:300},
-{id:3,name:"520 Diamonds",category:"Diamonds",price:500},
-{id:4,name:"Weekly Membership",category:"Weekly Membership",price:250},
-{id:5,name:"Monthly Membership",category:"Monthly Membership",price:950},
-{id:6,name:"Weekly Lite",category:"Weekly Lite",price:150},
-{id:7,name:"60 UC",category:"PUBG UC",price:310},
-{id:8,name:"120 UC",category:"PUBG UC",price:480},
-{id:9,name:"300 + 25 UC",category:"PUBG UC",price:1250}
-];
-
-let orders=JSON.parse(localStorage.getItem("ff_orders"))||[];
-let currentCategory="Diamonds";
-let editId=null;
-
-function saveData(){
-localStorage.setItem("ff_products",JSON.stringify(products));
-localStorage.setItem("ff_orders",JSON.stringify(orders));
+if(!localStorage.getItem("adminPassword")){
+ localStorage.setItem("adminPassword","admin123");
 }
 
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
-}
+function loginAdmin(){
+ let u=document.getElementById("username").value;
+ let p=document.getElementById("password").value;
 
-function login(){
-let u=document.getElementById("username").value;
-let p=document.getElementById("password").value;
-
-if(u==="admin"&&p==="1234"){
-document.getElementById("loginPage").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-showCategory("Diamonds");
-renderOrders();
-}else{
-document.getElementById("error").innerText="Wrong username or password";
-}
+ if(u==="admin" && p===localStorage.getItem("adminPassword")){
+  document.getElementById("login").style.display="none";
+  document.getElementById("app").style.display="block";
+  refresh();
+ }else{
+  document.getElementById("error").innerText="Invalid username or password!";
+ }
 }
 
 function logout(){
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("loginPage").classList.remove("hidden");
-document.getElementById("password").value="";
+ document.getElementById("app").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("password").value="";
 }
 
-function showCategory(cat){
-currentCategory=cat;
-document.getElementById("category").value=cat;
-
-let list=products.filter(p=>p.category===cat);
-
-document.getElementById("productDisplay").innerHTML=
-list.map(p=>`
-<div class="card">
-<h3>${safe(p.name)}</h3>
-<p>${safe(p.category)}</p>
-<p class="price">Rs ${p.price}</p>
-<button onclick="editProduct(${p.id})">Edit</button>
-<button class="red" onclick="deleteProduct(${p.id})">Delete</button>
-</div>`).join("")||"<p>No packages added yet</p>";
+function show(page){
+ document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ refresh();
 }
 
-function saveProduct(){
-let name=document.getElementById("pname").value.trim();
-let cat=document.getElementById("category").value;
-let price=Number(document.getElementById("price").value);
+function addSale(){
+ let player=document.getElementById("player").value;
+ let uid=document.getElementById("uid").value;
+ let diamonds=Number(document.getElementById("diamonds").value);
+ let price=Number(document.getElementById("price").value);
 
-if(!name||price<=0){
-alert("Enter package name and price");
-return;
-}
+ if(!player||!uid||diamonds<=0||price<=0){
+  alert("Please enter valid sale details");
+  return;
+ }
 
-if(editId){
-let p=products.find(x=>x.id===editId);
-p.name=name;
-p.category=cat;
-p.price=price;
-}else{
-products.push({id:Date.now(),name,category:cat,price});
-}
-
-saveData();
-cancelEdit();
-showCategory(cat);
+ sales.push({player,uid,diamonds,price,date:new Date().toLocaleString()});
+ saveData("sales",sales);
+ document.getElementById("player").value="";
+ document.getElementById("uid").value="";
+ document.getElementById("diamonds").value="";
+ document.getElementById("price").value="";
+ refresh();
+ alert("Sale saved!");
 }
 
-function editProduct(id){
-let p=products.find(x=>x.id===id);
-editId=id;
-document.getElementById("pname").value=p.name;
-document.getElementById("category").value=p.category;
-document.getElementById("price").value=p.price;
+function addCustomer(){
+ let name=document.getElementById("customerName").value;
+ let phone=document.getElementById("customerPhone").value;
+ if(!name||!phone)return alert("Enter customer details");
+ customers.push({name,phone});
+ saveData("customers",customers);
+ refresh();
 }
 
-function cancelEdit(){
-editId=null;
-document.getElementById("pname").value="";
-document.getElementById("price").value="";
+function addExpense(){
+ let name=document.getElementById("expenseName").value;
+ let amount=Number(document.getElementById("expenseAmount").value);
+ if(!name||amount<=0)return alert("Enter valid expense");
+ expenses.push({name,amount,date:new Date().toLocaleString()});
+ saveData("expenses",expenses);
+ refresh();
 }
 
-function deleteProduct(id){
-if(confirm("Delete this package?")){
-products=products.filter(p=>p.id!==id);
-saveData();
-showCategory(currentCategory);
-}
-}
-
-function renderOrders(){
-document.getElementById("orders").innerHTML=
-orders.map(o=>`
-<div class="item">
-Order #${o.id}<br>
-Customer: ${safe(o.customer)}<br>
-UID: ${safe(o.uid)}<br>
-Package: ${safe(o.product)}<br>
-Price: Rs ${o.price}<br>
-Status: ${safe(o.status)}
-<button class="green" onclick="completeOrder(${o.id})">Completed</button>
-<button class="red" onclick="deleteOrder(${o.id})">Delete</button>
-</div>`).join("")||"No orders";
+function addDue(){
+ let name=document.getElementById("dueName").value;
+ let amount=Number(document.getElementById("dueAmount").value);
+ if(!name||amount<=0)return alert("Enter valid due");
+ dues.push({name,amount});
+ saveData("dues",dues);
+ refresh();
 }
 
-function completeOrder(id){
-let o=orders.find(x=>x.id===id);
-if(o)o.status="Completed";
-saveData();
-renderOrders();
+function changePassword(){
+ let p=document.getElementById("newPassword").value;
+ if(p.length<8)return alert("Password must have at least 8 characters");
+ localStorage.setItem("adminPassword",p);
+ alert("Password changed");
+ document.getElementById("newPassword").value="";
 }
 
-function deleteOrder(id){
-if(confirm("Delete order?")){
-orders=orders.filter(o=>o.id!==id);
-saveData();
-renderOrders();
-}
+function total(arr,key){
+ return arr.reduce((sum,item)=>sum+Number(item[key]||0),0);
 }
 
-function openWhatsApp(){
-window.open("https://wa.me/9779708548678","_blank");
+function table(data,fields){
+ if(!data.length)return "<p>No records found.</p>";
+ return "<table><tr>"+fields.map(f=>"<th>"+f+"</th>").join("")+"</tr>"+
+ data.map(item=>"<tr>"+fields.map(f=>"<td>"+String(item[f.toLowerCase()]??"")+"</td>").join("")+"</tr>").join("")+"</table>";
 }
 
-saveData();
+function refresh(){
+ sales=getData("sales");
+ expenses=getData("expenses");
+ customers=getData("customers");
+ dues=getData("dues");
+
+ let s=total(sales,"price");
+ let e=total(expenses,"amount");
+
+ document.getElementById("totalSales").innerText="Rs. "+s;
+ document.getElementById("totalExpenses").innerText="Rs. "+e;
+ document.getElementById("netProfit").innerText="Rs. "+(s-e);
+ document.getElementById("profitText").innerText="Sales: Rs. "+s+" | Expenses: Rs. "+e+" | Net: Rs. "+(s-e);
+
+ document.getElementById("recent").innerHTML=table(sales.slice(-10).reverse(),["player","uid","diamonds","price","date"]);
+ document.getElementById("salesList").innerHTML=table(sales,["player","uid","diamonds","price","date"]);
+ document.getElementById("expenseList").innerHTML=table(expenses,["name","amount","date"]);
+ document.getElementById("customerList").innerHTML=table(customers,["name","phone"]);
+ document.getElementById("dueList").innerHTML=table(dues,["name","amount"]);
+ document.getElementById("transactionList").innerHTML=table(sales,["player","uid","diamonds","price","date"]);
+ document.getElementById("cashbookList").innerHTML=
+ "<h3>Income: Rs. "+s+"</h3><h3>Expenses: Rs. "+e+"</h3><h3>Balance: Rs. "+(s-e)+"</h3>";
+}
+
+function exportCSV(){
+ let rows=[["Player","UID","Diamonds","Price","Date"],...sales.map(x=>[x.player,x.uid,x.diamonds,x.price,x.date])];
+ let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="freefire-sales.csv";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
 
 </script>
 </body>
